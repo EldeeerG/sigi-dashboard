@@ -65,7 +65,7 @@ body { font-variant-numeric: tabular-nums; }
 #page { margin: 0; }
 #page .shiny-options-group { display: flex; flex-direction: column; gap: 8px; }
 #page .radio { margin: 0; padding: 0; }
-#page .radio label { display: flex; align-items: center; height: 48px; margin: 0 24px 0 0; padding: 0 16px; border-radius: 10px;
+#page .radio label { display: flex; align-items: center; justify-content: center; height: 48px; margin: 0 24px 0 0; padding: 0 16px; border-radius: 10px;
   background: var(--tint); color: var(--hue-text); font-weight: 700; font-size: 1.0625rem; cursor: pointer;
   transition: background-color 90ms steps(2, end), color 90ms steps(2, end); }
 #page input { position: absolute; opacity: 0; pointer-events: none; }
@@ -172,9 +172,11 @@ sg_page_css <- function() "
   font-weight: 800; font-size: 1.125rem; line-height: 1; }
 .zoom .btn:hover { background: var(--ink); color: var(--leaf); }
 .ik-figs { display: flex; }
-/* Four figures as rows beside the panel, number left and its meaning right, so the column ends with the panel. */
-.ik-figs-row { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr); grid-auto-rows: 1fr; gap: 20px; }
-.ik-figs-row .fig { display: grid; grid-template-columns: 220px minmax(0, 1fr); align-items: center; gap: 20px; }
+/* Four figures as rows beside the panel, number left and its meaning right, so the column ends with the panel. The
+   rows share one number column as wide as the widest number (subgrid), so every meaning starts just after it. */
+.ik-figs-row { flex: 1; display: grid; grid-template-columns: max-content minmax(0, 1fr); grid-auto-rows: 1fr; gap: 20px; }
+.ik-figs-row .fig { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: center; column-gap: 28px; }
+.ik-figs-row .fig-value { justify-self: center; }
 .ik-figs-row .fig-text { margin: 0; }
 .is-key { font-weight: 800; background: var(--tint); }
 /* Year box: looks like the province search; the browser's own spinner is hidden and two stacked triangles sit where the
@@ -277,7 +279,7 @@ sg_page_css <- function() "
   #kl_map { height: 280px !important; }
   .ik-grid { grid-template-columns: minmax(0, 1fr); }
   .ik-figs-row { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: auto; }
-  .ik-figs-row .fig { display: block; }
+  .ik-figs-row .fig { display: block; grid-column: auto; }
   .ik-figs-row .fig-text { margin-top: 8px; }
 }
 @media (max-width: 991.98px) {

@@ -80,7 +80,7 @@ test_that("regression matches the progress report and plan 05", {
   expect_equal(unname(beta[c("persen_miskin", "pengeluaran_per_kapita", "tpt", "rata_lama_sekolah")]),
                c(0.75, 0.77, 0.14, 0.03))
   expect_equal(r$influential$nama[1], "Papua Tengah")
-  expect_match(interpret_regression(r), "TPT dan lama sekolah tidak berhubungan signifikan", fixed = TRUE)
+  expect_match(interpret_regression(r), "Pengangguran dan lama sekolah tidak berhubungan signifikan", fixed = TRUE)
   no_dki <- regression(data, 2026, exclude = "DKI JAKARTA")
   expect_equal(round(no_dki$r2, 2), 0.30)
 })

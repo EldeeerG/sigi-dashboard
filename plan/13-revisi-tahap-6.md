@@ -19,6 +19,8 @@ perubahan. Semua bug sudah direproduksi di browser sebelum plan ini ditulis. Dep
 12. Kenapa bawaan Compare tiga provinsi itu? Grafik kota-desa juga rusak dengan Bali saja.
 13. Di Tren Overview, nama provinsi hanya muncul di titik lingkaran, bukan saat garisnya disorot.
 14. Ruang di kanan tab rel terlalu kosong.
+15. Judul menulis "TPT" padahal chipnya "Pengangguran"; teks tab sebaiknya di tengah; jarak angka kunci ke keterangannya
+    terlalu lebar dan angkanya sebaiknya rata tengah; apakah "8,8 kali" dan "2,0 kali" dari tertinggi ke terendah?
 
 ## 2. Penyebab yang ditemukan
 
@@ -34,6 +36,7 @@ perubahan. Semua bug sudah direproduksi di browser sebelum plan ini ditulis. Dep
 | P8 | 12 | Bawaan Compare (DKI Jakarta, Papua Tengah, Bali) campuran satu ujung Gini dan dua ujung kemiskinan, ditulis tetap di kode (`COMPARE_DEFAULT`), dan tidak memuat Gini terendah. Grafik kota-desa dengan Bali saja adalah P3. |
 | P9 | 13 | Tooltip Tren dipasang per titik tahun (`trigger: item`), jadi garis yang disorot hanya menebal; nama baru muncul tepat di titik. Garis Indonesia ikut memudar saat provinsi lain disorot. echarts 6 mendukung `triggerLineEvent` (pointer di sepanjang garis) dan label ujung yang hanya tampil saat disorot (`emphasis.endLabel`), dicek di kode echarts. |
 | P10 | 14 | Jarak tab ke tepi kiri dan kanan rel sama (24 px); yang kosong adalah ruang di dalam tab: teks sekitar 110 px di tab selebar 203 px. User memilih rel yang lebih ramping. |
+| P11 | 15 | Nama pendek indikator TPT di `format.R` tidak sama dengan label chip. Kolom angka kunci tetap 220 px. Keterangan "selisih" salah: angkanya hasil bagi tertinggi dengan terendah (Papua Tengah 30,41% / Bali 3,44%; DKI Jakarta 0,435 / Kep. Bangka Belitung 0,214), bukan selisih. |
 
 ## 3. Keputusan
 
@@ -89,7 +92,13 @@ perubahan. Semua bug sudah direproduksi di browser sebelum plan ini ditulis. Dep
 - Lebar rel 252 menjadi 216 px; jarak kiri-kanan tetap 24 px. Tab, blok Indonesia, dan merek ikut menyempit; teks yang
   tidak muat dilipat rapi, tidak dipotong.
 
-### 3.10 Visualisasi tambahan (catatan 9, opsional)
+### 3.10 Label dan angka kunci (P11)
+- Nama pendek TPT menjadi "Pengangguran" di semua judul dan kalimat; kaki halaman "pengangguran per Februari".
+- Teks tab rel di tengah.
+- Angka kunci: kolom angka selebar angka terlebar (subgrid), angka rata tengah di kolom itu; keterangan menyebut
+  tertinggi dan terendah, bukan "selisih".
+
+### 3.11 Visualisasi tambahan (catatan 9, opsional)
 Ditunda atas permintaan user (jawaban nomor 2), dan pada 4 Desember sore user memilih sorotan Tren dulu. Usulan
 yang sudah disampaikan: tampilan Perubahan (panah per provinsi antara dua tahun), peta perubahan, sebaran per kelompok.
 T06-006 tetap ada dengan status belum dan tidak menahan deploy.
@@ -103,11 +112,12 @@ T06-006 tetap ada dengan status belum dan tidak menahan deploy.
 | T06-003 | Garis acuan Indonesia | 3.2 |
 | T06-004 | Label periode dan judul grafik | 3.3, 3.5 |
 | T06-005 | Pemilih tahun ketik dan tombol | 3.4 |
-| T06-006 | Visualisasi tambahan | 3.10, ditunda |
+| T06-006 | Visualisasi tambahan | 3.11, ditunda |
 | T06-008 | Ikon tab | 3.6 |
 | T06-009 | Bawaan Compare | 3.7 |
 | T06-010 | Sorotan Tren | 3.8 |
 | T06-011 | Rel lebih ramping | 3.9 |
+| T06-012 | Label dan angka kunci | 3.10 |
 | T06-007 | Uji, sisir, tinjauan | Ketiga tes, sapuan tiga ukuran, dokumen; tidak menunggu T06-006 |
 
 Rincian di `tasks/tahap-6-revisi/`. T04-009 bergantung pada T06-007.
@@ -146,3 +156,5 @@ Terjawab 4 Desember 2026; jawaban di bawah tiap pertanyaan.
 - 4 Desember 2026: catatan 13 (sorotan Tren) ditambahkan sebagai P9, 3.8, dan T06-010; visualisasi tambahan menjadi 3.9.
 - 4 Desember 2026: catatan 14 (ruang kosong di tab rel) ditambahkan sebagai P10, 3.9, dan T06-011; user memilih rel
   yang lebih ramping lewat pertanyaan; visualisasi tambahan menjadi 3.10.
+- 4 Desember 2026: catatan 15 ditambahkan sebagai P11, 3.10, dan T06-012 (dikerjakan langsung atas permintaan user);
+  visualisasi tambahan menjadi 3.11.

@@ -248,9 +248,11 @@ key_figures <- function(year) {
     fig(fmt_value(max(d$gini_total), "gini_total"), sprintf("Gini Ratio tertinggi, %s", d$nama[which.max(d$gini_total)])),
     fig(sprintf("%d dari 38", sum(d$gini_total > nat$gini_total)), "provinsi lebih timpang dari angka nasional"),
     fig(sprintf("%s kali", fmt_num(gap("persen_miskin")$ratio, 1)),
-        sprintf("selisih penduduk miskin, %s dan %s", gap("persen_miskin")$max_prov, gap("persen_miskin")$min_prov)),
+        sprintf("penduduk miskin %s (tertinggi) dibanding %s (terendah)", gap("persen_miskin")$max_prov,
+                short_name(gap("persen_miskin")$min_prov))),
     fig(sprintf("%s kali", fmt_num(gap("gini_total")$ratio, 1)),
-        sprintf("selisih Gini Ratio, %s dan %s", gap("gini_total")$max_prov, short_name(gap("gini_total")$min_prov)))
+        sprintf("Gini Ratio %s (tertinggi) dibanding %s (terendah)", gap("gini_total")$max_prov,
+                short_name(gap("gini_total")$min_prov)))
   )
 }
 

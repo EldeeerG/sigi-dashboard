@@ -3,7 +3,7 @@
 | Item | Nilai |
 |---|---|
 | Tahap | 6: revisi setelah percobaan 4 Desember sore |
-| Status | dikerjakan |
+| Status | selesai |
 | Dependensi | tidak ada |
 | Estimasi | 30 menit |
 
@@ -27,3 +27,10 @@ Lebar diatur di `rail()` (`shell.R`), jarak tab di `theme.R`.
 Isi rel.
 
 ## Hasil
+Selesai 4 Desember 2026.
+- `rail()` 216 px; jarak kiri-kanan tetap 24 px.
+- Blok Indonesia: angka, label, dan perubahan bertumpuk, karena "penduduk miskin" terpotong di samping angka pada rel yang
+  lebih sempit. Blok provinsi pilihan memakai `short_name()` ("Kep. Bangka Belitung" satu baris). Tombol kembali tetap
+  dua baris, rata tengah.
+- DESIGN.md dan surface brief menyebut 216 px. Overflow bersih di tiga ukuran; `test_server.R` 2672 output, 0 gagal;
+  `tools/series_check.R` 14 dari 14.

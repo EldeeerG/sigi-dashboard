@@ -11,7 +11,7 @@
 Satu visualisasi interaktif baru sesuai pilihan user, atau task dibatalkan jika user memilih tidak ada.
 
 ## Konteks
-Plan 13 bagian 3.10; isi mengikuti jawaban Pertanyaan Terbuka nomor 2.
+Plan 13 bagian 3.11; isi mengikuti jawaban Pertanyaan Terbuka nomor 2.
 
 ## Langkah
 1. Rincian ditulis setelah jawaban user, sebelum dikerjakan.

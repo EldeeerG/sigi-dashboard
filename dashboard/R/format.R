@@ -26,7 +26,8 @@ INDICATORS <- data.frame(
            "Persentase penduduk miskin (P0)", "Tingkat pengangguran terbuka (TPT)", "Rata-rata lama sekolah",
            "Pengeluaran riil per kapita yang disesuaikan", "Indeks Pembangunan Manusia (IPM)",
            "PDRB per kapita atas dasar harga berlaku"),
-  short = c("Gini Ratio", "Gini Ratio kota", "Gini Ratio desa", "Penduduk miskin", "TPT", "Lama sekolah",
+  # "Pengangguran" rather than TPT, so titles match the chip a visitor clicked (plan 13, T06-012).
+  short = c("Gini Ratio", "Gini Ratio kota", "Gini Ratio desa", "Penduduk miskin", "Pengangguran", "Lama sekolah",
             "Pengeluaran per kapita", "IPM", "PDRB per kapita"),
   unit = c("indeks 0-1", "indeks 0-1", "indeks 0-1", "persen", "persen", "tahun",
            "ribu rupiah per orang per tahun", "indeks 0-100", "ribu rupiah"),

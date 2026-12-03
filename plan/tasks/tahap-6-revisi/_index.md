@@ -14,4 +14,5 @@ Sumber: `../../13-revisi-tahap-6.md`. Dimulai 4 Desember 2026.
 | T06-008 | [Ikon tab](T06-008-ikon-tab.md) | tidak ada | selesai |
 | T06-009 | [Bawaan Compare](T06-009-bawaan-compare.md) | T06-002 | selesai |
 | T06-010 | [Sorotan Tren](T06-010-sorotan-tren.md) | tidak ada | belum |
-| T06-011 | [Rel lebih ramping](T06-011-rel-ramping.md) | tidak ada | dikerjakan |
+| T06-011 | [Rel lebih ramping](T06-011-rel-ramping.md) | tidak ada | selesai |
+| T06-012 | [Label dan angka kunci](T06-012-label-angka-kunci.md) | T06-011 | selesai |

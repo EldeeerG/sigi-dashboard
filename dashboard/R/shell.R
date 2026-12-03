@@ -53,7 +53,7 @@ page_frame <- function(id, title, controls = NULL, ...) {
     tags$footer(class = "pg-foot", "\u00a9 2026 SIGI. Data: ",
                 tags$a(href = "https://www.bps.go.id", target = "_blank", rel = "noopener", "BPS", .noWS = "after"),
                 # The months of the data are named here once instead of in every title (plan 13, 3.3).
-                "; Gini Ratio dan kemiskinan per Maret, TPT per Februari.")
+                "; Gini Ratio dan kemiskinan per Maret, pengangguran per Februari.")
   )
 }
 

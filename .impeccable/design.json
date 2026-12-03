@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-03T23:30:00+07:00",
+  "title": "Design System: SIGI",
+  "extensions": {
+    "colorMeta": {
+      "ultramarine": { "role": "primary", "displayName": "Ultramarine (Ikhtisar)" },
+      "oxide-orange": { "role": "primary", "displayName": "Oxide Orange (Bandingkan)" },
+      "grass": { "role": "primary", "displayName": "Grass (Pola)" },
+      "violet": { "role": "primary", "displayName": "Violet (Kelompok)" },
+      "chrome-yellow": { "role": "secondary", "displayName": "Chrome Yellow" },
+      "teal": { "role": "secondary", "displayName": "Teal" },
+      "sienna": { "role": "secondary", "displayName": "Sienna" },
+      "vermilion": { "role": "tertiary", "displayName": "Vermilion" },
+      "ground": { "role": "neutral", "displayName": "Milk Acetate" },
+      "leaf": { "role": "neutral", "displayName": "Leaf" },
+      "ink": { "role": "neutral", "displayName": "Ink" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Page titles in caps." },
+      "value": { "displayName": "Value", "purpose": "The chosen province's value in vermilion." },
+      "figure": { "displayName": "Figure", "purpose": "Key figures on Ikhtisar." },
+      "title": { "displayName": "Title", "purpose": "Leaf titles written as findings." },
+      "label": { "displayName": "Label", "purpose": "Legend ends and counts, mono caps." }
+    },
+    "shadows": [],
+    "motion": [
+      { "name": "tab-hinge", "value": "90ms steps(2, end)" },
+      { "name": "data-update", "value": "450ms quarticOut" }
+    ],
+    "breakpoints": [
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "992px" },
+      { "name": "xl", "value": "1200px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Rail tabs",
+      "kind": "nav",
+      "refersTo": "rail-tab",
+      "description": "Four page tabs tinted with their hues and inset from the rail edge; the active one fills with its hue. Nothing joins a tab to the page.",
+      "html": "<nav class=\"ds-tabs\"><a class=\"ds-tab is-active\" style=\"--hue:#2f3f9e;--on:#f8f5ee\" href=\"#\">Overview</a><a class=\"ds-tab\" style=\"--hue:#e2632b;--on:#1d1d1b\" href=\"#\">Compare</a><a class=\"ds-tab\" style=\"--hue:#4f9a48;--on:#1d1d1b\" href=\"#\">Patterns</a><a class=\"ds-tab\" style=\"--hue:#6a4aa8;--on:#f8f5ee\" href=\"#\">Clusters</a></nav>",
+      "css": ".ds-tabs { display: flex; flex-direction: column; gap: 6px; width: 228px; padding: 24px 0 24px 24px; background: #efe9dc; font-family: Archivo, sans-serif; } .ds-tab { display: flex; align-items: center; height: 48px; margin-right: 24px; padding: 0 16px; border-radius: 10px; background: color-mix(in srgb, var(--hue) 16%, #f8f5ee); color: color-mix(in srgb, var(--hue) 62%, #1d1d1b); font-weight: 700; text-decoration: none; } .ds-tab:hover { box-shadow: inset 0 0 0 2px var(--hue); } .ds-tab:focus-visible { outline: 2px solid #1d1d1b; outline-offset: 2px; } .ds-tab.is-active { background: var(--hue); color: var(--on); font-weight: 800; }"
+    },
+    {
+      "name": "Leaf",
+      "kind": "card",
+      "refersTo": "leaf",
+      "description": "Content surface: leaf colour, 1 px ink keyline, 10 px radius, no shadow.",
+      "html": "<section class=\"ds-leaf\"><h2 class=\"ds-leaf-title\">Urutan 38 provinsi, 2026</h2><p>DKI Jakarta 0,435</p></section>",
+      "css": ".ds-leaf { width: 320px; padding: 24px; background: #f8f5ee; border: 1px solid #1d1d1b; border-radius: 10px; font-family: Archivo, sans-serif; color: #1d1d1b; } .ds-leaf-title { margin: 0 0 16px; font-size: 1.375rem; font-weight: 800; letter-spacing: -0.015em; }"
+    },
+    {
+      "name": "Segmented control",
+      "kind": "input",
+      "refersTo": "segment-active",
+      "description": "Radio group drawn as one ink-keyed strip; the selected segment takes the page hue.",
+      "html": "<div class=\"ds-seg\" style=\"--hue:#2f3f9e;--on:#f8f5ee\"><span>2024</span><span>2025</span><span class=\"is-on\">2026</span></div>",
+      "css": ".ds-seg { display: inline-flex; border: 1px solid #1d1d1b; border-radius: 8px; overflow: hidden; font: 600 0.875rem Archivo, sans-serif; } .ds-seg span { padding: 9px 14px; border-right: 1px solid #cfc6b2; color: #1d1d1b; } .ds-seg span:last-child { border-right: 0; } .ds-seg span.is-on { background: var(--hue); color: var(--on); }"
+    },
+    {
+      "name": "Province value",
+      "kind": "custom",
+      "refersTo": "province-value",
+      "description": "The chosen province's name and value; vermilion only here and on its marks.",
+      "html": "<div class=\"ds-prov\"><div class=\"ds-prov-name\">DKI Jakarta</div><div class=\"ds-prov-value\">0,435</div><div class=\"ds-prov-rank\">Gini Ratio, urutan 1 dari 38</div></div>",
+      "css": ".ds-prov { font-family: Archivo, sans-serif; color: #1d1d1b; } .ds-prov-name { font-size: 1.875rem; font-weight: 800; letter-spacing: -0.02em; } .ds-prov-value { margin: 10px 0 4px; font: 700 6.5rem/0.85 'Archivo Narrow', sans-serif; color: #e03a1e; } .ds-prov-rank { color: #4b463d; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Manual software bertab",
+    "overview": "Every page is a coloured divider in a boxed-software manual: its hue shows on its tab, the bar under its title, its data and its selected controls, while content sits on milk-acetate leaves with ink keylines. Vermilion marks the one province the visitor chose. The site is SIGI, Sebaran Indeks Gini Indonesia; its logo is the curve the Gini Ratio is measured from, in its unit square.",
+    "keyCharacteristics": [
+      "Four tinted colour tabs clear of the page; the active tab fills with its hue.",
+      "Leaves on a cream ground with 1 px ink keylines, no shadows.",
+      "One hue per page; vermilion for the chosen province only.",
+      "Narrow caps for titles and figures, mono caps for small labels.",
+      "Numbers formatted in R with Indonesian decimals."
+    ],
+    "rules": [
+      { "name": "The One Province Rule", "body": "Vermilion marks the province the visitor chose, on every page, and nothing else.", "section": "colors" },
+      { "name": "The Page Hue Rule", "body": "A page's hue appears on its tab, edge, data ramp and selected controls, and nowhere else.", "section": "colors" },
+      { "name": "The Sixty Word Rule", "body": "At most 60 words per page outside labels, province names and numbers; test statistics live in tooltips.", "section": "typography" },
+      { "name": "The Keyline Rule", "body": "Separate with a 1 px ink keyline or space, never a shadow.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do write every leaf title as the finding or question it answers.",
+      "Do keep vermilion for the chosen province alone.",
+      "Do format every visible number in R so decimals use a comma."
+    ],
+    "donts": [
+      "Don't add method, limitation or processing sections; the report carries them.",
+      "Don't fill the ground with a page hue.",
+      "Don't use an alarm colour for the poorest group."
+    ]
+  }
+}

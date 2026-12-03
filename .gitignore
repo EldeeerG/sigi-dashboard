@@ -1,0 +1,12 @@
+# Rendered chart cache, rebuilt by dashboard/tests/test_server.R
+dashboard/cache/
+
+# Team files from the shared Drive, not part of the dashboard
+*.zip
+*.docx
+
+# R session and deploy state
+.Rhistory
+.RData
+.Rproj.user/
+rsconnect/

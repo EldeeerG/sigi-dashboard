@@ -1,0 +1,110 @@
+{
+  "title": "Pilih arah visual dashboard",
+  "question": "Undian memberi arah Lorenz. Ambil ini, pilih alternatif, atau undi ulang.",
+  "options": [
+    {
+      "id": "lorenz",
+      "kind": "assigned",
+      "label": "Lorenz",
+      "kicker": "THE ROLL",
+      "lineage": "diagram kurva Lorenz, dasar hitungan Gini Ratio",
+      "thesis": "Setiap layar dibangun dari geometri kurva Lorenz: persegi, garis pemerataan, dan lengkung jurangnya.",
+      "palette": ["#23255e", "#f3f4f8", "#ff6b3d", "#8c8fd6", "#e7e6f7"],
+      "materials": ["modul persegi", "lengkung Lorenz sebagai logo dan penanda nilai", "Archivo lebar untuk angka"],
+      "viewport": "Rel nila dengan logo lengkung, peta besar berwarna nila di tengah, panel provinsi terpilih di kanan, empat angka kunci dengan sparkline di bawah.",
+      "risk": "Kalau lengkungnya dipakai terlalu sering, ia berubah jadi hiasan dan kehilangan arti.",
+      "raised": [
+        {"from": "variable-font", "raise": "Satu penggeser tahun dengan tombol putar menggerakkan peta, angka, dan batang sekaligus."},
+        {"from": "crouwel", "raise": "Semua panel mengikuti kisi 12 kolom dan menyusun ulang per sel utuh di layar sempit."},
+        {"from": "doujin", "raise": "Daftar provinsi dan peta adalah satu ruang: klik di daftar menyorot di peta, klik di peta menandai baris."},
+        {"from": "console", "raise": "Peta tetap di tempatnya saat indikator berganti; yang berubah warnanya, bukan tata letaknya."}
+      ],
+      "html": ".impeccable/mocks/decision/lorenz.html",
+      "comp": ".impeccable/mocks/decision/lorenz.webp"
+    },
+    {
+      "id": "rasio",
+      "kind": "pick",
+      "label": "Rasio",
+      "kicker": "IMPECCABLE’S PICK",
+      "lineage": "grafis hitung cepat di siaran TV malam pemilu",
+      "thesis": "Ketimpangan dibaca seperti malam hitung cepat: peta provinsi yang menyala, angka besar, dan papan peringkat.",
+      "palette": ["#0b1d3a", "#14365f", "#ffc845", "#3fd0ff", "#eef3fb"],
+      "materials": ["latar studio biru tua", "angka kondensasi besar", "papan peringkat yang bergeser"],
+      "viewport": "Latar biru tua penuh, peta menyala kuning di tengah, papan lima teratas di kanan dengan baris yang bergeser saat tahun berganti, strip bawah untuk provinsi terpilih.",
+      "risk": "Paling dekat dengan tampilan dashboard gelap yang sering dihasilkan AI, dan latar gelap kehilangan kontras di proyektor kelas.",
+      "html": ".impeccable/mocks/decision/rasio.html",
+      "comp": ".impeccable/mocks/decision/rasio.webp"
+    },
+    {
+      "id": "timbang",
+      "kind": "challenger",
+      "catalogId": "aww2-zoo-gardens-guide-map",
+      "label": "Timbang",
+      "verdict": "competitive",
+      "lineage": "peta panduan kebun binatang dan taman",
+      "thesis": "Nusantara sebagai peta panduan pengunjung: pulau berwarna rata, kontrol berbentuk kapsul, setiap gerak memantul lalu diam.",
+      "palette": ["#f5f1e4", "#2f6b1f", "#8ed462", "#f5e211", "#ff705d", "#2ba0ff"],
+      "materials": ["warna rata tanpa tekstur", "kapsul kontrol berwarna", "gerak 0,4 detik yang memantul"],
+      "viewport": "Peta hijau besar keluar dari dua sisi layar, kapsul indikator kuning-koral-biru di atas, kapsul kuning menempel di pantai provinsi terpilih.",
+      "case": "Cocok untuk pengunjung umum dari QR poster, tetapi kalah di kejelasan: hijau daratan bersaing dengan skala nilai.",
+      "risk": "Bisa terasa main-main untuk topik kemiskinan.",
+      "hero": "https://impeccable.style/worlds/cards/aww2-zoo-gardens-guide-map-hero.webp",
+      "html": ".impeccable/mocks/decision/timbang.html",
+      "comp": ".impeccable/mocks/decision/timbang.webp"
+    },
+    {
+      "id": "variable-font", "kind": "challenger", "catalogId": "variable-font-specimen", "label": "Spesimen huruf variabel",
+      "verdict": "declined", "lineage": "spesimen huruf interaktif",
+      "thesis": "Satu penggeser mengubah seluruh halaman secara langsung.",
+      "palette": ["#f7f7f4", "#111111", "#3355ff"], "materials": ["kertas putih", "huruf raksasa"],
+      "viewport": "Satu angka raksasa dan kisi glif.", "risk": "Kembali ke kertas putih yang sudah ditolak.",
+      "case": "Pengunjung tidak mengenali dunia spesimen huruf.", "kept": "Satu kontrol menggerakkan semuanya."
+    },
+    {
+      "id": "crouwel", "kind": "challenger", "catalogId": "crouwel-grid-specimen", "label": "Kisi Crouwel",
+      "verdict": "declined", "lineage": "poster huruf berkisi Wim Crouwel",
+      "thesis": "Huruf dibangun sel demi sel di atas kisi yang terlihat.",
+      "palette": ["#ffffff", "#1a1a1a", "#2d5bff"], "materials": ["kisi tipis", "huruf monumental"],
+      "viewport": "Angka Gini raksasa dari sel kisi.", "risk": "Terbaca sebagai poster, bukan dashboard.",
+      "case": "Kalah di kedua sumbu.", "kept": "Kisi yang disiplin, menyusun ulang per sel utuh."
+    },
+    {
+      "id": "console", "kind": "challenger", "catalogId": "digital-design-canon-dark-first-developer-console", "label": "Konsol gelap",
+      "verdict": "declined", "lineage": "konsol pengembang gelap",
+      "thesis": "Panel grafit dipisah garis satu piksel.",
+      "palette": ["#16181d", "#2a2e36", "#7ee0a1"], "materials": ["grafit", "garis jahitan"],
+      "viewport": "Panel bertumpuk.", "risk": "Kostum alat kerja programmer.",
+      "case": "Publik tidak mengenali konsol.", "kept": "Panel tetap di tempat; yang berganti isinya."
+    },
+    {
+      "id": "star", "kind": "challenger", "catalogId": "notation-diagram-systems-star-atlas", "label": "Atlas bintang",
+      "verdict": "declined", "lineage": "peta langit",
+      "thesis": "Besar titik membawa peringkat.",
+      "palette": ["#0d1633", "#f4f1e6", "#e0563a"], "materials": ["latar navy", "titik berukuran"],
+      "viewport": "Provinsi sebagai bintang.", "risk": "Membuang bentuk peta Indonesia yang dikenal.",
+      "case": "Kalah di kedua sumbu.", "kept": "Ukuran tanda membawa urutan."
+    },
+    {
+      "id": "doujin", "kind": "challenger", "catalogId": "pop-culture-shelf-doujin-event-catalog", "label": "Katalog acara",
+      "verdict": "declined", "lineage": "katalog lingkaran acara komik",
+      "thesis": "Kisi gambar kecil yang terhubung ke peta aula.",
+      "palette": ["#efece4", "#111111", "#e33b6d"], "materials": ["kertas koran", "satu tinta"],
+      "viewport": "Kisi 38 sel.", "risk": "Terlalu padat untuk HP.",
+      "case": "Kalah di kedua sumbu.", "kept": "Daftar dan peta adalah ruang yang sama."
+    }
+  ],
+  "reroll": {"registers": ["safer", "bolder"]},
+  "buildPath": {"value": "code", "toggle": false},
+  "canon": true,
+  "canonCard": {
+    "kind": "canon",
+    "label": "Standar kategori",
+    "thesis": "Dashboard yang biasa dibuat: kartu putih, ubin angka, satu aksen biru, dikerjakan rapi.",
+    "palette": ["#ffffff", "#f4f6f9", "#111827", "#2563eb"],
+    "materials": ["kartu putih", "ubin angka"],
+    "viewport": "Header, empat ubin angka, peta dan grafik dalam kartu.",
+    "risk": "Tidak bisa dibedakan dari dashboard lain."
+  },
+  "steer": true
+}

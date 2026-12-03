@@ -1,0 +1,87 @@
+{
+  "title": "Pilih arah visual dashboard (lebih berani)",
+  "question": "Hand baru, register berani. Jurang memimpin karena urutan undian; tiga lainnya alternatif penuh.",
+  "options": [
+    {
+      "id": "jurang", "kind": "challenger", "catalogId": "operate-b-exposure-record-zone-sheets", "label": "Jurang", "kicker": "THE ROLL",
+      "lineage": "kartu catatan pencahayaan kamar gelap",
+      "thesis": "Ketimpangan dibaca seperti cetakan foto di atas meja lampu: sebelas tingkat abu bercahaya, arsiran untuk provinsi di atas nasional, satu magenta menyala untuk provinsi pilihan.",
+      "palette": ["#0f0f10", "#2b2b2d", "#6d6c6a", "#b9b6b0", "#f2efe8", "#ff2bd6"],
+      "materials": ["tangga 11 zona abu", "arsiran kerapatan nilai", "magenta dikroik bercahaya", "angka mono tabular"],
+      "viewport": "Rel hitam, peta di atas panel bercahaya dengan provinsi bergradasi zona, arsiran pada yang di atas nasional, DKI Jakarta menyala magenta, baji 11 zona sebagai legenda dan penggeser tahun.",
+      "risk": "Latar gelap lagi; di proyektor kelas abu tengah bisa menyatu, jadi kontras zona harus diukur.",
+      "raised": [
+        {"from": "rack", "raise": "Satu elemen per layar dibalik menjadi plat terang: kartu provinsi terpilih."},
+        {"from": "roster", "raise": "Daftar 38 provinsi jadi roster berperingkat yang memantul kecil saat dipilih."}
+      ],
+      "case": "Pemimpin hand menurut urutan undian.",
+      "hero": "https://impeccable.style/worlds/cards/operate-b-exposure-record-zone-sheets-hero.webp",
+      "html": ".impeccable/mocks/decision/jurang.html", "comp": ".impeccable/mocks/decision/jurang.webp"
+    },
+    {
+      "id": "rasio2", "kind": "challenger", "catalogId": "vernacular-ephemera-boarding-pass-and-gate-board", "label": "Rasio",
+      "verdict": "wins",
+      "lineage": "papan keberangkatan bandara dan boarding pass",
+      "thesis": "Provinsi diperingkat seperti papan keberangkatan: saat tahun berganti, baris pindah tempat dan peringkat yang berubah menyala oranye; provinsi pilihan jadi boarding pass.",
+      "palette": ["#0d0d0d", "#ffd23f", "#ff5a1f", "#f7f5ef", "#1e1e1e"],
+      "materials": ["papan hitam huruf kuning", "baris yang berpindah dengan identitas tetap", "pass bersegmen"],
+      "viewport": "Kiri peta kuning di atas hitam, kanan papan 38 provinsi berperingkat dengan kolom 2024, 2025, 2026 dan panah naik-turun, bawah boarding pass DKI Jakarta.",
+      "case": "Menang di kedua sumbu: semua orang kenal papan bandara, dan perubahan peringkat adalah temuan inti.",
+      "risk": "Kuning di atas hitam melelahkan kalau dipakai untuk paragraf.",
+      "hero": "https://impeccable.style/worlds/cards/vernacular-ephemera-boarding-pass-and-gate-board-hero.webp",
+      "html": ".impeccable/mocks/decision/rasio2.html", "comp": ".impeccable/mocks/decision/rasio2.webp"
+    },
+    {
+      "id": "lorenz2", "kind": "challenger", "catalogId": "rw-manual-acetate-tab-board", "label": "Lorenz",
+      "verdict": "wins",
+      "lineage": "pembatas berwarna di map binder dan manual software",
+      "thesis": "Setiap halaman punya papan warna penuhnya sendiri: Ikhtisar ultramarin, Bandingkan oranye, Pola hijau, Kelompok ungu; isi duduk di lembar asetat susu di atasnya.",
+      "palette": ["#2638d6", "#e8562a", "#2f9e57", "#7a3ff2", "#f4f6fb", "#ff3b1f"],
+      "materials": ["papan warna jenuh per halaman", "lembar asetat susu", "rel tab berundak"],
+      "viewport": "Rel tab berundak di kiri dengan tab Ikhtisar menjulur jadi papan ultramarin penuh; peta ultramarin dan panel provinsi di atas lembar asetat; merah vermilion hanya untuk provinsi pilihan.",
+      "case": "Menang di kedua sumbu: pembatas berwarna dikenal semua pelajar, dan warna per halaman jadi penunjuk arah.",
+      "risk": "Empat warna jenuh berganti tiap halaman; kalau lembar asetatnya kurang pekat, teks kalah kontras.",
+      "hero": "https://impeccable.style/worlds/cards/rw-manual-acetate-tab-board-hero.webp",
+      "html": ".impeccable/mocks/decision/lorenz2.html", "comp": ".impeccable/mocks/decision/lorenz2.webp"
+    },
+    {
+      "id": "timbang2", "kind": "challenger", "catalogId": "japanese-high-density-web", "label": "Timbang",
+      "verdict": "competitive",
+      "lineage": "situs Jepang berkepadatan tinggi",
+      "thesis": "Satu layar penuh modul bergaris tipis dengan tab merah kecil: peta, peringkat, angka, dan tren semuanya terlihat sekaligus tanpa menggulir.",
+      "palette": ["#ffffff", "#111111", "#e60033", "#eef0f3", "#c9ced6"],
+      "materials": ["mosaik modul", "tab merah kecil", "huruf gothic kecil"],
+      "viewport": "Kisi rapat dua belas modul: peta besar, lima teratas, lima terbawah, empat angka, tren nasional, kota-desa.",
+      "case": "Dikenal dari halaman marketplace Indonesia yang padat, tetapi bertabrakan dengan permintaan teks lebih sedikit.",
+      "risk": "Padat dan kecil; di HP dan proyektor jadi sulit dibaca.",
+      "hero": "https://impeccable.style/worlds/cards/japanese-high-density-web-hero.webp",
+      "html": ".impeccable/mocks/decision/timbang2.html", "comp": ".impeccable/mocks/decision/timbang2.webp"
+    },
+    {
+      "id": "rack", "kind": "challenger", "catalogId": "rw-timetable-slide-rack", "label": "Rak slide jadwal",
+      "verdict": "declined", "lineage": "jadwal penerbangan saku 1971",
+      "thesis": "Kaca berwarna miring 11 derajat di atas meja lampu kuning.",
+      "palette": ["#e2a72e", "#3b4552", "#f1ead6", "#d8402b"], "materials": ["wadah miring", "satu ukuran huruf"],
+      "viewport": "Rak slide memanjang ke samping.", "risk": "Wadah miring mengganggu membaca grafik.",
+      "case": "Kalah di kedua sumbu.", "kept": "Satu elemen per layar dibalik warna."
+    },
+    {
+      "id": "roster", "kind": "challenger", "catalogId": "pop-culture-shelf-character-goods-catalog", "label": "Katalog maskot",
+      "verdict": "declined", "lineage": "katalog barang karakter",
+      "thesis": "Provinsi sebagai maskot berperingkat.",
+      "palette": ["#ffe3ec", "#d9f0ff", "#fff3c4", "#ff4f8b"], "materials": ["pastel", "maskot bulat"],
+      "viewport": "Kisi maskot.", "risk": "Meremehkan topik kemiskinan.",
+      "case": "Kalah di kedua sumbu.", "kept": "Roster berperingkat yang memantul saat dipilih."
+    }
+  ],
+  "reroll": {"registers": ["safer", "bolder"]},
+  "buildPath": {"value": "code", "toggle": false},
+  "canon": true,
+  "canonCard": {
+    "kind": "canon", "label": "Standar kategori",
+    "thesis": "Dashboard yang biasa dibuat: kartu putih, ubin angka, satu aksen biru, dikerjakan rapi.",
+    "palette": ["#ffffff", "#f4f6f9", "#111827", "#2563eb"], "materials": ["kartu putih", "ubin angka"],
+    "viewport": "Header, empat ubin angka, peta dan grafik dalam kartu.", "risk": "Tidak bisa dibedakan dari dashboard lain."
+  },
+  "steer": true
+}

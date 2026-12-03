@@ -1,0 +1,265 @@
+# Ikhtisar: where inequality is high. One main leaf the visitor can show as a map, a ranking, a trend or a table;
+# below it Indonesia, or the province chosen by search, map, ranking, trend or table, beside four key figures.
+
+IK_VIEWS <- c("Peta" = "peta", "Urutan" = "urutan", "Tren" = "tren", "Tabel" = "tabel")
+MAP_ZOOMS <- c(1, 1.8, 3, 5)
+
+ikhtisar_ui <- function() {
+  page_frame(
+    "ikhtisar", textOutput("ik_title", inline = TRUE),
+    controls = tagList(chip_input("ik_key", MAP_INDICATORS), year_input("ik_year")),
+    tags$div(
+      class = "ik-grid",
+      tags$section(
+        class = "leaf ik-main",
+        tags$h2(class = "leaf-title", textOutput("ik_view_title", inline = TRUE)),
+        tags$div(class = "ik-main-head", chip_input("ik_view", IK_VIEWS),
+                 tags$div(class = "zoom", actionButton("ik_zoom_in", "+", `aria-label` = "Perbesar peta"),
+                          actionButton("ik_zoom_out", "−", `aria-label` = "Perkecil peta"))),
+        navset_hidden(
+          id = "ik_views",
+          nav_panel_hidden("peta", echarts4rOutput("ik_map", height = "420px")),
+          nav_panel_hidden("urutan", echarts4rOutput("ik_rank", height = "760px")),
+          nav_panel_hidden("tren", echarts4rOutput("ik_trend", height = "470px")),
+          nav_panel_hidden("tabel", reactable::reactableOutput("ik_table"))
+        )
+      ),
+      tags$section(class = "leaf ik-prov",
+                   tags$div(class = "prov-pick", selectizeInput("prov", NULL, choices = c("Cari provinsi" = "", PROVINCES),
+                                                                width = "100%", options = list(placeholder = "Cari provinsi"))),
+                   uiOutput("ik_prov")),
+      tags$div(class = "ik-figs", uiOutput("ik_figs", class = "ik-figs-row"))
+    )
+  )
+}
+
+ikhtisar_server <- function(input, output, session, chosen) {
+  key <- reactive(input$ik_key)
+  year <- year_control(input, session, "ik_year")
+  values <- reactive({
+    d <- year_data(DATA, year())
+    data.frame(nama = d$nama, value = d[[key()]])
+  })
+  ref <- reactive(indonesia_value(key(), year()))
+
+  observeEvent(input$ik_view, nav_select("ik_views", input$ik_view, session = session))
+
+  # Zoom steps for the map; dragging pans it. A small province is also one search away.
+  zoom <- reactiveVal(1)
+  observeEvent(input$ik_zoom_in, zoom(MAP_ZOOMS[min(length(MAP_ZOOMS), match(zoom(), MAP_ZOOMS) + 1)]))
+  observeEvent(input$ik_zoom_out, zoom(MAP_ZOOMS[max(1, match(zoom(), MAP_ZOOMS) - 1)]))
+
+  # No month in titles: each indicator keeps the same month every year, so the years compare like with like; the
+  # months are named once in the page footer (plan 13, 3.3).
+  output$ik_title <- renderText(paste(indicator(key())$short, year()))
+  output$ik_view_title <- renderText({
+    i <- indicator(key())
+    switch(input$ik_view,
+           peta = sprintf("Sebaran %s di 38 provinsi", i$short),
+           urutan = "38 provinsi, dari nilai tertinggi",
+           tren = sprintf("%s 38 provinsi, %d-%d", i$short, min(YEARS), max(YEARS)),
+           tabel = sprintf("Semua indikator, %d", year()))
+  })
+
+  output$ik_map <- renderEcharts4r({
+    map_chart(values(), key(), SG$ultra, map_range(DATA, key()), chosen(), zoom())
+  }) |> bindCache(key(), year(), chosen(), zoom())
+  output$ik_rank <- renderEcharts4r(rank_chart(values(), key(), chosen(), ref())) |> bindCache(key(), year(), chosen())
+  # On a phone the end labels go on two lines so the lines keep most of the width; a hidden chart reports width 0.
+  trend_narrow <- reactive({
+    w <- session$clientData$output_ik_trend_width
+    !is.null(w) && w > 0 && w < 520
+  })
+  output$ik_trend <- renderEcharts4r(trend_all_chart(key(), chosen(), trend_narrow())) |>
+    bindCache(key(), chosen(), trend_narrow())
+  output$ik_table <- reactable::renderReactable(province_table(year(), key()))
+
+  observeEvent(input$ik_map_clicked_data, chosen(input$ik_map_clicked_data$name))
+  observeEvent(input$ik_rank_clicked_data, chosen(input$ik_rank_clicked_data$value[[2]]))
+  observeEvent(input$ik_trend_clicked_serie, if (input$ik_trend_clicked_serie %in% PROVINCES) chosen(input$ik_trend_clicked_serie))
+  observeEvent(reactable::getReactableState("ik_table", "selected"), {
+    row <- reactable::getReactableState("ik_table", "selected")
+    if (length(row)) chosen(table_rows(year(), key())$Provinsi[row])
+  })
+
+  output$ik_prov <- renderUI({
+    if (nzchar(chosen())) province_panel(chosen(), key(), year(), values()) else indonesia_panel(key(), year())
+  })
+  output$ik_figs <- renderUI(key_figures(year()))
+}
+
+# Every province as one bar, sorted by value, with Indonesia's figure as a line over the bars; when the indicator or
+# year changes the bars slide to their new rank. The values stand in one column right of the longest bar, so the line
+# (always shorter than the longest bar) never crosses them.
+rank_chart <- function(values, key, chosen, ref) {
+  i <- indicator(key)
+  values <- values[order(values$nama), ]
+  top <- max(values$value, na.rm = TRUE)
+  # Room on the right for the value column only: 7 px per monospace character plus the gap, so short values (Gini
+  # Ratio) leave the bars more width, which matters on a phone.
+  right <- 16 + 7 * max(nchar(fmt_value(values$value, key)), na.rm = TRUE)
+  e <- values |>
+    e_charts(nama, dispose = FALSE) |>
+    e_bar(value, name = i$short, realtimeSort = TRUE, barCategoryGap = "28%",
+          markLine = list(silent = TRUE, symbol = "none", lineStyle = ref_line_style(),
+                          # "start" is the top here (the axis runs downward); the bottom has no room left.
+                          label = list(formatter = paste(ref$label, fmt_value(ref$value, key)), position = "start",
+                                       color = SG$ink, fontWeight = 700, backgroundColor = SG$leaf, padding = c(1, 3)),
+                          data = list(list(xAxis = ref$value)))) |>
+    e_flip_coords() |>
+    with_items(
+      lapply(seq_len(nrow(values)), function(r) list(
+        value = list(values$value[r], values$nama[r], fmt_value(values$value[r], key)),
+        itemStyle = list(color = if (values$nama[r] == chosen) SG$verm else SG$ultra),
+        # Tooltips do not read dimension templates such as {@teks}, so each bar carries its finished line.
+        tooltip = list(formatter = paste0(values$nama[r], ": ", fmt_value(values$value[r], key)))
+      )),
+      dimensions = c("nilai", "nama", "teks"), encode = list(x = 0, y = 1)
+    ) |>
+    e_y_axis(inverse = TRUE, animationDuration = 300, animationDurationUpdate = 300,
+             axisLabel = list(fontSize = 12, color = SG$ink)) |>
+    e_x_axis(show = FALSE, max = "dataMax") |>
+    e_grid(left = 176, right = right, top = 24, bottom = 0) |>
+    e_legend(show = FALSE) |>
+    e_tooltip(trigger = "item") |>
+    sg_chart()
+  # The value column: an invisible point per province at the longest bar's end, carrying the value as its label.
+  e$x$opts$series[[2]] <- list(
+    type = "scatter", name = "Nilai", symbolSize = 0, silent = TRUE, tooltip = list(show = FALSE),
+    label = list(show = TRUE, position = "right", distance = 8, fontFamily = "JetBrains Mono, monospace", fontSize = 11,
+                 color = SG$ink2),
+    data = lapply(seq_len(nrow(values)), function(r) list(
+      value = list(top, values$nama[r]), label = list(formatter = fmt_value(values$value[r], key))))
+  )
+  e
+}
+
+# All provinces over the years: thin lines for context, Indonesia dashed, the chosen province in vermilion. Hovering a
+# line lifts it out of the bundle; clicking chooses that province.
+trend_all_chart <- function(key, chosen, narrow = FALSE) {
+  i <- indicator(key)
+  line <- function(name, values, color, width, dashed = FALSE, label = FALSE, z = 1) list(
+    type = "line", name = name, z = z, symbolSize = if (width > 1) 7 else 3, smooth = FALSE,
+    lineStyle = list(color = color, width = width, type = if (dashed) "dashed" else "solid"),
+    itemStyle = list(color = color),
+    emphasis = list(focus = "series", lineStyle = list(width = max(width, 3))),
+    endLabel = list(show = label, formatter = paste0(name, if (narrow) "\n" else " ", fmt_value(values[length(values)], key)),
+                    color = color, fontWeight = 700),
+    data = lapply(seq_along(YEARS), function(j) list(
+      value = values[j], tooltip = list(formatter = sprintf("%s, %d: %s", name, YEARS[j], fmt_value(values[j], key)))))
+  )
+  rows <- lapply(PROVINCES, function(p) {
+    v <- vapply(YEARS, function(y) DATA[[key]][DATA$nama == p & DATA$tahun == y], 0)
+    if (p == chosen) line(p, v, SG$verm, 4, label = TRUE, z = 4) else line(p, v, mix_hex(SG$ultra, SG$leaf, 0.35), 1)
+  })
+  nat <- vapply(YEARS, function(y) indonesia_value(key, y)$value, 0)
+  series <- c(rows, list(line(indonesia_value(key, max(YEARS))$label, nat, SG$ink, 3, dashed = TRUE, label = TRUE, z = 3)))
+  e_charts(dispose = FALSE) |>
+    e_list(list(
+      grid = list(left = 16, right = if (narrow) 104 else 190, top = 16, bottom = 28, containLabel = TRUE),
+      xAxis = list(type = "category", data = as.character(YEARS), boundaryGap = FALSE),
+      yAxis = list(type = "value", scale = TRUE, axisLabel = list(formatter = AXIS_NUMBER)),
+      tooltip = list(trigger = "item"),
+      legend = list(show = FALSE),
+      series = series
+    )) |>
+    sg_chart()
+}
+
+# Every province with every indicator for the year; the chosen indicator comes first after the names and sorts the
+# table. A click on a row chooses that province.
+table_rows <- function(year, key) {
+  d <- year_data(DATA, year)
+  keys <- c(key, setdiff(COMPARE_KEYS, key))
+  out <- data.frame(Provinsi = d$nama, Pulau = as.character(d$wilayah), d[keys], check.names = FALSE)
+  out[order(-out[[key]], na.last = TRUE), ]
+}
+
+province_table <- function(year, key) {
+  rows <- table_rows(year, key)
+  cols <- lapply(setdiff(names(rows), c("Provinsi", "Pulau")), function(k) reactable::colDef(
+    name = indicator(k)$short, align = "right", minWidth = 130, style = list(whiteSpace = "nowrap"),
+    cell = function(value) fmt_value(value, k),
+    headerClass = if (k == key) "is-key", class = if (k == key) "is-key"
+  ))
+  names(cols) <- setdiff(names(rows), c("Provinsi", "Pulau"))
+  reactable::reactable(
+    rows, columns = c(list(Provinsi = reactable::colDef(minWidth = 190, sticky = "left"), Pulau = reactable::colDef(minWidth = 150, style = list(whiteSpace = "nowrap"))), cols),
+    searchable = TRUE, pagination = FALSE, height = 470, highlight = TRUE, compact = TRUE,
+    selection = "single", onClick = "select", defaultSortOrder = "desc",
+    language = reactable::reactableLang(searchPlaceholder = "Cari provinsi", noData = "Tidak ada provinsi yang cocok"),
+    theme = reactable::reactableTheme(
+      color = SG$ink, backgroundColor = SG$leaf, borderColor = SG$line, highlightColor = SG$ground,
+      rowSelectedStyle = list(backgroundColor = mix_hex(SG$verm, SG$leaf, 0.12)),
+      headerStyle = list(fontWeight = 700, color = SG$ink2, borderBottom = paste("1.5px solid", SG$ink)),
+      searchInputStyle = list(border = paste("1px solid", SG$ink), borderRadius = "8px", backgroundColor = SG$ground,
+                              width = "100%", marginBottom = "8px")
+    )
+  )
+}
+
+# The chosen province with its value, rank, three other indicators and its group.
+province_panel <- function(name, key, year, values) {
+  i <- indicator(key)
+  d <- year_data(DATA, year)
+  row <- d[d$nama == name, ]
+  rank <- match(name, values$nama[order(-values$value)])
+  group <- OLAHAN$klaster$klaster[OLAHAN$klaster$nama == name]
+  others <- setdiff(c("gini_total", "persen_miskin", "pengeluaran_per_kapita", "ipm"), key)
+  tagList(
+    tags$h2(class = "prov-name", name),
+    value_figure(row[[key]], key),
+    tags$p(class = "prov-rank", sprintf("%s, urutan %d dari 38", i$short, rank)),
+    tags$dl(class = "prov-kv",
+            unlist(lapply(others, function(k) list(tags$dt(indicator(k)$short), tags$dd(fmt_value(row[[k]], k)))),
+                   recursive = FALSE)),
+    tags$p(class = "prov-group", tags$span("Kelompok"), group),
+    actionButton("ik_compare", "Bandingkan", class = "btn-hue")
+  )
+}
+
+# Indonesia before any province is chosen: national figures where BPS has them, the provincial average elsewhere.
+indonesia_panel <- function(key, year) {
+  i <- indicator(key)
+  ref <- indonesia_value(key, year)
+  others <- setdiff(c("gini_total", "persen_miskin", "pengeluaran_per_kapita", "ipm"), key)
+  tagList(
+    tags$h2(class = "prov-name", "Indonesia"),
+    value_figure(ref$value, key),
+    tags$p(class = "prov-rank", if (ref$official) paste(i$short, "nasional") else paste(i$short, "rata-rata 38 provinsi")),
+    tags$dl(class = "prov-kv",
+            unlist(lapply(others, function(k) {
+              r <- indonesia_value(k, year)
+              list(tags$dt(indicator(k)$short, if (!r$official) tags$small("rata-rata provinsi")), tags$dd(fmt_value(r$value, k)))
+            }), recursive = FALSE)),
+    tags$p(class = "prov-hint", "Pilih provinsi di peta, urutan, atau kotak cari.")
+  )
+}
+
+# Four facts for the year: the most unequal province, provinces above the national figure, and the two widest gaps.
+# The national figure itself is already in the rail and, before a province is chosen, in the panel.
+key_figures <- function(year) {
+  nat <- NATIONAL[NATIONAL$tahun == year, ]
+  d <- year_data(DATA, year)
+  gaps <- gap_table(DATA, year)
+  gap <- function(k) gaps[gaps$key == k, ]
+  fig <- function(value, label) tags$div(class = "leaf fig", tags$div(class = "fig-value", value), tags$div(class = "fig-text", label))
+  tagList(
+    fig(fmt_value(max(d$gini_total), "gini_total"), sprintf("Gini Ratio tertinggi, %s", d$nama[which.max(d$gini_total)])),
+    fig(sprintf("%d dari 38", sum(d$gini_total > nat$gini_total)), "provinsi lebih timpang dari angka nasional"),
+    fig(sprintf("%s kali", fmt_num(gap("persen_miskin")$ratio, 1)),
+        sprintf("selisih penduduk miskin, %s dan %s", gap("persen_miskin")$max_prov, gap("persen_miskin")$min_prov)),
+    fig(sprintf("%s kali", fmt_num(gap("gini_total")$ratio, 1)),
+        sprintf("selisih Gini Ratio, %s dan %s", gap("gini_total")$max_prov, short_name(gap("gini_total")$min_prov)))
+  )
+}
+
+# The value in large type with its unit set small beside it ("Rp9.038" and "ribu"), so long values still fit the
+# panel; values longer than five characters step down a size.
+value_figure <- function(x, key) {
+  i <- indicator(key)
+  big <- paste0(i$prefix, fmt_num(x, i$decimals), if (i$suffix == "%") "%")
+  unit <- trimws(paste(i$thousands, if (i$suffix != "%") i$suffix))
+  tags$div(class = paste("prov-value", if (nchar(big) > 5) "is-long"), big,
+           if (nzchar(unit)) tags$span(class = "prov-unit", unit))
+}

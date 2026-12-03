@@ -3,7 +3,7 @@
 | Item | Nilai |
 |---|---|
 | Tahap | 4: revisi setelah tinjauan user |
-| Status | belum |
+| Status | dikerjakan (menunggu akun sigi) |
 | Dependensi | T04-008, T05-007, T06-007 |
 | Estimasi | 45 menit |
 

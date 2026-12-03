@@ -12,4 +12,4 @@ Sumber: `../../11-revisi-tahap-4.md` (nama SIGI, kelompok A, sumbu berangka, rat
 | T04-006 | [Bandingkan dan Kelompok](T04-006-bandingkan-kelompok.md) | T04-003 | selesai |
 | T04-007 | [Angka sumbu, tanda sibuk, tes input baru](T04-007-sumbu-tes.md) | T04-004 sampai T04-006 | selesai |
 | T04-008 | [Uji, sisir, tinjauan](T04-008-uji.md) | T04-007 | selesai |
-| T04-009 | [Deploy](T04-009-deploy.md) | T04-008, T05-007, T06-007 | belum |
+| T04-009 | [Deploy](T04-009-deploy.md) | T04-008, T05-007, T06-007 | dikerjakan (menunggu akun sigi) |

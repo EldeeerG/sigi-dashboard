@@ -13,7 +13,7 @@ Four pages:
   (regression), the ten most unequal provinces over time.
 - **Clusters**: three groups of provinces from k-means, with their profiles and members.
 
-Public link (after deploy): `sigi.shinyapps.io/indonesia`.
+Public link: https://sigi-id.shinyapps.io/indonesia (the account name `sigi` was taken).
 
 ## Install
 
@@ -60,7 +60,8 @@ figures/            report and poster figures (tools/export_figures.R)
 plan/               plans 01 to 13 and one file per task (Indonesian)
 DESIGN.md           design system
 PRODUCT.md          product brief
-AGENTS.md           context for AI assistants: decisions to keep and why
+AGENTS.md           context for AI assistants
+docs/decisions.md   every design and technical decision with its reason and evidence
 ```
 
 ## Data
@@ -72,7 +73,8 @@ shows the 38-province average and labels it so.
 
 ## Plans
 
-Decisions and their reasons are in `plan/`, newest first: `13-revisi-tahap-6.md`, `12-revisi-tahap-5.md`,
+Every decision with its reason and supporting evidence is summarised in English in `docs/decisions.md`. The full
+discussion is in `plan/`, newest first: `13-revisi-tahap-6.md`, `12-revisi-tahap-5.md`,
 `11-revisi-tahap-4.md`, `09-redesain-total.md`. Each task has its own file under `plan/tasks/` with what was done and
 any deviation.
 

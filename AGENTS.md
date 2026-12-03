@@ -67,13 +67,15 @@ After changing analysis code, rerun `tools/precompute.R`; after changing figure 
 - Charts redrawn without disposing must always send the same number of series (`pad_series()` in `map.R`); single
   values sent to echarts must be lists (`as.list()`), and model coefficients unnamed (`unname()`).
 
-The reasons for each are in `plan/09-redesain-total.md` to `plan/13-revisi-tahap-6.md`.
+Each of these, with its reason and the evidence behind it (measurements, tests, data sources), is in
+`docs/decisions.md`; the full discussion is in `plan/09-redesain-total.md` to `plan/13-revisi-tahap-6.md`. Read
+`docs/decisions.md` before proposing to change a decision.
 
 ## Status (4 December 2026)
 
 - Stages 1 to 6 done; `plan/tasks/tahap-6-revisi/_index.md` lists the latest tasks.
 - Planned next: hover labels on the Overview trend view (T06-010). Deferred: an extra visualisation (T06-006).
-- Deploy to shinyapps.io (`sigi.shinyapps.io/indonesia`, T04-009) waits for the account.
+- Deployed to https://sigi-id.shinyapps.io/indonesia (T04-009); the account name `sigi` was taken.
 - Timeline: freeze 6 December, upload 9 December, demo 10 December.
 
 ## Working conventions

@@ -1,6 +1,6 @@
 # Tahap 4: revisi setelah tinjauan user
 
-Sumber: `../../11-revisi-tahap-4.md` (nama SIGI, kelompok A, sumbu berangka, rata-rata provinsi). Dimulai 3 Desember 2026; T04-009 menunggu akun shinyapps.io `sigi`.
+Sumber: `../../11-revisi-tahap-4.md` (nama SIGI, kelompok A, sumbu berangka, rata-rata provinsi). Dimulai 3 Desember 2026; T04-009 selesai: https://sigi-id.shinyapps.io/indonesia/.
 
 | ID | Judul | Dependensi | Status |
 |---|---|---|---|
@@ -12,4 +12,4 @@ Sumber: `../../11-revisi-tahap-4.md` (nama SIGI, kelompok A, sumbu berangka, rat
 | T04-006 | [Bandingkan dan Kelompok](T04-006-bandingkan-kelompok.md) | T04-003 | selesai |
 | T04-007 | [Angka sumbu, tanda sibuk, tes input baru](T04-007-sumbu-tes.md) | T04-004 sampai T04-006 | selesai |
 | T04-008 | [Uji, sisir, tinjauan](T04-008-uji.md) | T04-007 | selesai |
-| T04-009 | [Deploy](T04-009-deploy.md) | T04-008, T05-007, T06-007 | dikerjakan (menunggu akun sigi) |
+| T04-009 | [Deploy](T04-009-deploy.md) | T04-008, T05-007, T06-007 | selesai |

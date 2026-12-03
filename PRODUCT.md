@@ -58,7 +58,7 @@ Constraints confirmed by the user on 3 December 2026:
 ## Brand Commitments
 
 Site name: SIGI (Sebaran Indeks Gini Indonesia), chosen by the user on 3 December 2026 (plan 11). It replaces Lorenz,
-which the user found foreign. The public link is sigi.shinyapps.io/indonesia, with no course or group code in it; it is
+which the user found foreign. The public link is sigi-id.shinyapps.io/indonesia (`sigi` was taken), with no course or group code in it; it is
 printed as a QR code on the poster, so it cannot change after the poster is printed.
 
 Every page ends with "© 2026 SIGI. Data: BPS; Gini Ratio dan kemiskinan per Maret, TPT per Februari.", linking to

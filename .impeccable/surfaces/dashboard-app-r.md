@@ -9,7 +9,7 @@ related_targets: []
 
 Scope: the whole public data site in dashboard/ (Ikhtisar, Bandingkan, Pola, Kelompok). Visitor mode: operate (find a
 province, compare, see the pattern). Audience, job, constraints: see PRODUCT.md. Name: SIGI, Sebaran Indeks Gini
-Indonesia (plan 11, 3 December 2026; replaces Lorenz). Public link sigi.shinyapps.io/indonesia.
+Indonesia (plan 11, 3 December 2026; replaces Lorenz). Public link sigi-id.shinyapps.io/indonesia (`sigi` was taken).
 
 ## Direction contract
 

@@ -30,10 +30,24 @@ kelompok_server <- function(input, output, session, chosen) {
     g <- names(GROUP_POLICY)[i]
     observeEvent(input[[paste0("kl_pick_", i)]], group(if (identical(group(), g)) "" else g))
   })
+  # The highlighted group's button is filled and says how to undo it; the chosen province's chip is filled too, and a
+  # second press on either undoes it (plan 14, T07-012).
+  lapply(seq_along(GROUP_POLICY), function(i) {
+    g <- names(GROUP_POLICY)[i]
+    members <- OLAHAN$klaster$nama[OLAHAN$klaster$klaster == g]
+    output[[paste0("kl_btn_", i)]] <- renderUI({
+      on <- identical(group(), g)
+      actionButton(paste0("kl_pick_", i), if (on) "Hapus sorotan" else "Sorot di peta",
+                   class = paste("btn-group", if (on) "is-on"))
+    })
+    output[[paste0("kl_members_", i)]] <- renderUI(lapply(members, function(m) {
+      actionLink(paste0("kl_m_", match(m, PROVINCES)), m, class = paste("kl-member", if (identical(chosen(), m)) "is-on"))
+    }))
+  })
 
   output$kl_map <- renderEcharts4r(group_map(group(), chosen())) |> bindCache(group(), chosen())
-  # Every member chip chooses its province.
-  lapply(seq_along(PROVINCES), function(i) observeEvent(input[[paste0("kl_m_", i)]], chosen(PROVINCES[i])))
+  # Every member chip chooses its province; the chosen one's chip goes back to Indonesia.
+  lapply(seq_along(PROVINCES), function(i) observeEvent(input[[paste0("kl_m_", i)]], toggle_province(chosen, PROVINCES[i])))
   observeEvent(input$kl_map_clicked_data, {
     name <- input$kl_map_clicked_data$name
     toggle_province(chosen, name)
@@ -81,10 +95,9 @@ group_leaves <- function() {
       tags$span(class = "kl-count", sprintf("%d provinsi", length(members))),
       group_traits(g),
       tags$p(class = "kl-policy", GROUP_POLICY[[g]]),
-      actionButton(paste0("kl_pick_", i), "Sorot di peta", class = "btn-group"),
-      tags$div(class = "kl-members", lapply(members, function(m) {
-        actionLink(paste0("kl_m_", match(m, PROVINCES)), m, class = "kl-member")
-      }))
+      # Button and member chips are drawn by the server, so the active ones can change colour (plan 14, T07-012).
+      uiOutput(paste0("kl_btn_", i)),
+      uiOutput(paste0("kl_members_", i), class = "kl-members")
     )
   })
 }

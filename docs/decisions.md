@@ -109,6 +109,9 @@ Maret, pengangguran per Februari".
   200 px tall.
 - Plans 12 (3.2).
 
+**The Overview trend follows the year**: lines run from the first year to the chosen one, so Putar draws them a year at a
+time; both axes stay fixed so the lines grow instead of the chart rescaling (plan 14, 3.5).
+
 **Charts that animate between years always send the same number of series** (`pad_series()`); the others redraw whole.
 - Why: echarts merges a redraw into the old chart and keeps series the new one leaves out.
 - Evidence: before the fix, colouring the scatter by group left three island series behind (57 points for 38
@@ -156,7 +159,8 @@ so neighbouring lines differ most, softened on the 38-line chart so Indonesia an
 - `DESIGN.md`, plan 12 (3.6).
 
 **A second click on the chosen province undoes the choice**, on any chart (`toggle_province()`); the Overview panel
-also holds "Kembali ke Indonesia". The Overview panel always renders: on a phone it stayed marked hidden after a
+also holds "Kembali ke Indonesia". On Clusters the highlighted group's button is filled and reads "Hapus sorotan", and the chosen
+province's chip is filled with a vermilion edge; pressing either again undoes it. The Overview panel always renders: on a phone it stayed marked hidden after a
 province was chosen on another page and never redrew (measured at 375 px, stuck for more than 20 seconds).
 
 **Hidden radio inputs stay inside their labels** (`position: relative`).

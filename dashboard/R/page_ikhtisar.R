@@ -57,7 +57,8 @@ ikhtisar_server <- function(input, output, session, chosen) {
     switch(input$ik_view,
            peta = sprintf("Sebaran %s di 38 provinsi", i$short),
            urutan = "38 provinsi, dari nilai tertinggi",
-           tren = sprintf("%s 38 provinsi, %d-%d", i$short, min(YEARS), max(YEARS)),
+           tren = if (year() == min(YEARS)) sprintf("%s 38 provinsi, %d", i$short, year())
+                  else sprintf("%s 38 provinsi, %d sampai %d", i$short, min(YEARS), year()),
            tabel = sprintf("Semua indikator, %d", year()))
   })
 
@@ -70,8 +71,8 @@ ikhtisar_server <- function(input, output, session, chosen) {
     w <- session$clientData$output_ik_trend_width
     !is.null(w) && w > 0 && w < 520
   })
-  output$ik_trend <- renderEcharts4r(trend_all_chart(key(), chosen(), trend_narrow())) |>
-    bindCache(key(), chosen(), trend_narrow())
+  output$ik_trend <- renderEcharts4r(trend_all_chart(key(), chosen(), trend_narrow(), year())) |>
+    bindCache(key(), chosen(), trend_narrow(), year())
   output$ik_table <- reactable::renderReactable(province_table(year(), key()))
 
   observeEvent(input$ik_map_clicked_data, toggle_province(chosen, input$ik_map_clicked_data$name))
@@ -136,16 +137,19 @@ rank_chart <- function(values, key, chosen, ref) {
 
 # All provinces over the years: thin lines for context, Indonesia dashed, the chosen province in vermilion. Hovering a
 # line lifts it out of the bundle; clicking chooses that province.
-trend_all_chart <- function(key, chosen, narrow = FALSE) {
+# The lines run from the first year to `upto` (plan 14, 3.5), so Putar draws them a year at a time; the year axis and
+# the value axis stay fixed, so the lines grow to the right instead of the chart rescaling.
+trend_all_chart <- function(key, chosen, narrow = FALSE, upto = max(YEARS)) {
   i <- indicator(key)
+  shown <- which(YEARS <= upto)
   line <- function(name, values, color, width, dashed = FALSE, label = FALSE, z = 1) list(
     type = "line", name = name, z = z, symbolSize = if (width > 2) 7 else 3, smooth = FALSE,
     lineStyle = list(color = color, width = width, type = if (dashed) "dashed" else "solid"),
     itemStyle = list(color = color),
     emphasis = list(focus = "series", lineStyle = list(width = max(width, 3))),
-    endLabel = list(show = label, formatter = paste0(name, if (narrow) "\n" else " ", fmt_value(values[length(values)], key)),
+    endLabel = list(show = label, formatter = paste0(name, if (narrow) "\n" else " ", fmt_value(values[max(shown)], key)),
                     color = color, fontWeight = 700),
-    data = lapply(seq_along(YEARS), function(j) list(
+    data = lapply(shown, function(j) list(
       value = values[j], tooltip = list(formatter = sprintf("%s, %d: %s", name, YEARS[j], fmt_value(values[j], key)))))
   )
   # One soft colour per province, handed out in the order of the last year's value so lines that end next to each other
@@ -159,11 +163,12 @@ trend_all_chart <- function(key, chosen, narrow = FALSE) {
   })
   nat <- vapply(YEARS, function(y) indonesia_value(key, y)$value, 0)
   series <- c(rows, list(line(indonesia_value(key, max(YEARS))$label, nat, SG$ink, 3, dashed = TRUE, label = TRUE, z = 3)))
+  limits <- range(pretty(range(c(DATA[[key]], nat), na.rm = TRUE)))
   e_charts(dispose = FALSE) |>
     e_list(list(
       grid = list(left = 16, right = if (narrow) 104 else 190, top = 16, bottom = 28, containLabel = TRUE),
       xAxis = list(type = "category", data = as.character(YEARS), boundaryGap = FALSE),
-      yAxis = list(type = "value", scale = TRUE, axisLabel = list(formatter = AXIS_NUMBER)),
+      yAxis = list(type = "value", min = limits[1], max = limits[2], axisLabel = list(formatter = AXIS_NUMBER)),
       tooltip = list(trigger = "item"),
       legend = list(show = FALSE),
       series = series

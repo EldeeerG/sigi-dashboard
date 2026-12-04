@@ -23,7 +23,7 @@ testServer(app, {
   expect_chosen <- function(name, context) {
     if (!identical(chosen(), name)) failures <<- c(failures, sprintf("%s did not choose %s", context, name))
   }
-  ik <- c("ik_title", "ik_map", "ik_rank", "ik_trend", "ik_table", "ik_prov", "ik_figs")
+  ik <- c("ik_title", "ik_view_title", "ik_map", "ik_rank", "ik_trend", "ik_table", "ik_prov", "ik_figs")
   bd <- c("bd_pos_title", "bd_pos", "bd_trend_title", "bd_trend", "bd_kd_title", "bd_kd")
   pl <- c("pl_scatter", "pl_relation", "pl_pairs", "pl_anova", "pl_island", "pl_reg_text", "pl_reg", "pl_bump",
           "pl_change_title", "pl_change_names", "pl_change", "pl_urban_title", "pl_urban")

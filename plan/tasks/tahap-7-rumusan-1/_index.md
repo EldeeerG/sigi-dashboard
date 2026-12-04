@@ -14,3 +14,5 @@ Sumber: `../../14-rumusan-1.md`. Dimulai 4 Desember 2026. Target selesai Sabtu 5
 | T07-008 | [Satu warna per garis](T07-008-warna-per-garis.md) | tidak ada | selesai |
 | T07-009 | [Panel ponsel, batal pilih, label scatter](T07-009-panel-batal-label.md) | tidak ada | selesai |
 | T07-010 | [Tanpa label ujung di grafik posisi](T07-010-tanpa-label-ujung.md) | tidak ada | selesai |
+| T07-011 | [Tren digambar bertahap sampai tahun terpilih](T07-011-tren-bertahap.md) | tidak ada | selesai |
+| T07-012 | [Tombol sorot kelompok bisa dibatalkan](T07-012-sorot-kelompok.md) | tidak ada | selesai |

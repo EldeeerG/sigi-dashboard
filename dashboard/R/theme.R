@@ -278,10 +278,13 @@ sg_page_css <- function() "
 .btn-group { padding: 7px 14px; border: 1px solid var(--ink); border-radius: 8px; background: var(--group); color: var(--on-group);
   font-weight: 700; font-size: 0.875rem; }
 .btn-group:hover { box-shadow: inset 0 0 0 2px var(--ink); }
+.btn-group.is-on { background: var(--ink); color: var(--leaf); }
 .kl-members { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
 .kl-member { padding: 4px 10px; border-radius: 8px; background: var(--ground); color: var(--ink); font-size: 0.8125rem;
   text-decoration: none; }
 .kl-member:hover { background: var(--ink); color: var(--leaf); }
+/* The chosen province: filled like an active control, with the vermilion edge that marks it everywhere. */
+.kl-member.is-on { background: var(--ink); color: var(--leaf); font-weight: 700; box-shadow: inset 0 0 0 2px var(--verm); }
 @media (max-width: 1199.98px) {
   .pl-grid { grid-template-columns: minmax(0, 1fr); }
   .kl-groups { grid-template-columns: minmax(0, 1fr); }

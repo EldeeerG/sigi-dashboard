@@ -11,6 +11,18 @@ SG <- list(
 )
 
 # Compared provinces after the chosen one (always vermilion).
+# n clearly different colours for charts that draw one line per province (plan 14, 3.4). Hues are spread evenly from
+# 50 to 340 degrees (HCL), leaving out the red-orange band that vermilion holds for the chosen province, and are handed
+# out with a stride, so lines that sit next to each other (in the order given) get hues far apart. `soft` mixes the
+# colours towards the paper, for many thin lines behind a few strong ones.
+line_colors <- function(n, soft = 1) {
+  hues <- seq(50, 340, length.out = n)
+  stride <- max(1, round(n * 0.38))
+  while (n > 1 && any(stride %% seq(2, n)[n %% seq(2, n) == 0] == 0)) stride <- stride + 1
+  picked <- hues[((seq_len(n) - 1) * stride) %% n + 1]
+  vapply(grDevices::hcl(picked, c = 65, l = 52), function(x) mix_hex(x, SG$leaf, soft), "")
+}
+
 COMPARE_COLORS <- c(SG$ink, SG$teal, SG$sienna)
 
 # Each page's hue, the text that sits on it (paper on the dark hues, ink on the light ones: white on orange or grass is
@@ -79,9 +91,10 @@ body { font-variant-numeric: tabular-nums; }
 .rail-stat b { font-family: 'Archivo Narrow', sans-serif; font-size: 1.625rem; line-height: 1; }
 .rail-stat span { font-size: 0.8125rem; color: var(--ink2); }
 .rail-stat small { font-size: 0.75rem; color: var(--muted); }
-.rail-prov b { color: var(--verm); }
-.btn-back { margin-top: 12px; width: 100%%; padding: 7px 6px; border: 1px solid var(--ink); border-radius: 8px; background: var(--ground);
-  font-weight: 700; font-size: 0.8125rem; }
+.prov-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.span-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px; color: var(--ink2); }
+.btn-back { padding: 10px 16px; border: 1px solid var(--ink); border-radius: 8px; background: var(--ground);
+  font-weight: 700; }
 .btn-back:hover { background: var(--ink); color: var(--leaf); }
 
 /* Page: title with a short bar in the page hue, then controls, content, and the sources at the foot. */
@@ -90,7 +103,7 @@ body { font-variant-numeric: tabular-nums; }
 .pg-title { margin: 0; font-family: 'Archivo Narrow', sans-serif; font-weight: 700; font-size: clamp(2.5rem, 4.4vw, 3.875rem);
   line-height: 0.92; letter-spacing: -0.01em; text-transform: uppercase; text-wrap: balance; }
 .pg-title::after { content: ''; display: block; width: 72px; height: 6px; margin-top: 14px; border-radius: 3px; background: var(--hue); }
-.pg-foot { margin-top: 40px; font-size: 0.8125rem; color: var(--muted); }
+.pg-foot { margin-top: 40px; font-size: 0.8125rem; color: var(--muted); text-align: center; }
 .pg-foot a { color: var(--ink2); }
 .leaf { background: var(--leaf); border: 1px solid var(--ink); border-radius: 10px; padding: 24px; }
 .leaf-title { margin: 0 0 16px; font-weight: 800; font-size: 1.375rem; letter-spacing: -0.015em; text-wrap: balance; }
@@ -130,7 +143,6 @@ body { font-variant-numeric: tabular-nums; }
   #page .shiny-options-group { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
   #page .radio label { justify-content: center; height: 40px; margin: 0; padding: 0 4px; font-size: 0.8125rem; white-space: nowrap; }
   .rail-block { display: none; }
-  .rail-block.rail-prov { display: block; margin: 12px 0 0; padding: 10px 12px; }
   .pg { min-height: 0; padding: 20px 16px 32px; }
   .leaf { padding: 16px; }
 }

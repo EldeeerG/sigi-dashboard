@@ -45,6 +45,19 @@ reference.
 - Evidence: `tools/series_check.R` checks the default (DKI Jakarta 0,435 and Kepulauan Bangka Belitung 0,214 for 2026).
 - Plan 13 (3.7).
 
+**Research question 1 shown in full** (plan 14): the gap between provinces, urban against rural inequality by island,
+and provinces where poverty fell while inequality rose.
+- Why: the progress report promised all three under question 1; the site showed only two ratios.
+- Evidence, checked against the data for 2026: the highest province is 8,8 times the lowest for poverty, 4,4 for
+  unemployment, 3,6 for spending, 2,7 for schooling, 2,0 for Gini Ratio and 1,6 for HDI; urban Gini is higher than rural
+  in five islands and lower in Maluku-Papua (0,274 against 0,357); from March 2025 to March 2026 six provinces saw poverty
+  fall and Gini Ratio rise (Jambi, Kalimantan Selatan, Nusa Tenggara Timur, Papua Barat, Sulawesi Utara, Sumatera
+  Barat). `test_analysis.R` checks the last two.
+- Where: the ratios sit on the existing position chart in Compare, with the lowest and highest named in the tooltips of
+  the end dots (names under the dots were removed as clutter), so no chart repeats another; the island comparison and the change scatter are new leaves in Patterns. The urban and rural means use only
+  provinces with both figures (DKI Jakarta has no rural area), so the two compare the same provinces.
+- Plan 14.
+
 ## Labels and numbers
 
 **No month in titles; the footer names the months once.** "Gini Ratio 2026", footer "Gini Ratio dan kemiskinan per
@@ -122,21 +135,29 @@ Maret, pengangguran per Februari".
 - Why: the user found Indonesian menu words odd for a dashboard; content stays Indonesian for an Indonesian audience.
 - Plan 12 (3.5).
 
-**The year is a typed box with stacked triangles and a Putar button**, not a list of every year.
+**The year is a typed box with stacked triangles and a Putar button**, not a list of every year. The change scatter
+uses two such boxes ("dari", "ke") instead of a list of year pairs.
 - Why: the control must stay one box however many years the data holds, and accept the keyboard.
 - Evidence: years outside the data snap to the nearest one (1999 to 2024, 2031 to 2026), observed in the browser and
   covered by `test_server.R`.
 - Plans 11 (3.3), 13 (3.4).
 
-**Rail 216 px, tabs centred, no line joining a tab to the page.**
-- Why: the user disliked tabs fused to the page edge and found a wide rail empty.
+**Rail 216 px, tabs centred, no line joining a tab to the page; no chosen-province block.**
+- Why: the user disliked tabs fused to the page edge, found a wide rail empty, and found the chosen-province block a
+  repeat of the Overview panel, which now holds the way back to Indonesia.
 - Plans 11 (3.2), 13 (3.9, 3.10).
 
 **Colour has jobs**: one hue per page, vermilion only for the chosen province, group colours (teal, violet, yellow) not
-reused for islands.
+reused for islands. Charts with one line per province (the Overview trend, 38 lines; the ten most unequal, 10 lines)
+give every line its own colour from `line_colors()`: hues spread evenly outside vermilion's red-orange band, handed out
+so neighbouring lines differ most, softened on the 38-line chart so Indonesia and the chosen province stay strongest.
 - Why: colour that means two things on one chart misleads.
 - Evidence: island and group colourings shared teal and violet until stage 5.
 - `DESIGN.md`, plan 12 (3.6).
+
+**A second click on the chosen province undoes the choice**, on any chart (`toggle_province()`); the Overview panel
+also holds "Kembali ke Indonesia". The Overview panel always renders: on a phone it stayed marked hidden after a
+province was chosen on another page and never redrew (measured at 375 px, stuck for more than 20 seconds).
 
 **Hidden radio inputs stay inside their labels** (`position: relative`).
 - Why: clicking a strongest pair scrolled the whole layout and cut the page off until reload.

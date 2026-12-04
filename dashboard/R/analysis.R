@@ -42,6 +42,28 @@ gap_table <- function(data, year) {
 
 rank_desc <- function(x) rank(-x, ties.method = "min", na.last = "keep")
 
+# Mean urban and rural Gini Ratio per island for one year, largest urban lead first (plan 14, 3.2). Only provinces with
+# both figures count, so the two means compare the same provinces: DKI Jakarta has no rural area and is left out.
+urban_rural_by_island <- function(data, year) {
+  d <- year_data(data, year)
+  d <- d[complete.cases(d$gini_kota, d$gini_desa), ]
+  out <- do.call(rbind, lapply(REGIONS, function(w) {
+    x <- d[d$wilayah == w, ]
+    data.frame(wilayah = w, kota = mean(x$gini_kota, na.rm = TRUE), desa = mean(x$gini_desa, na.rm = TRUE))
+  }))
+  out$selisih <- out$kota - out$desa
+  out[order(-out$selisih), ]
+}
+
+# Change per province from one year to another: poverty in percentage points and Gini Ratio (plan 14, 3.3).
+change_between <- function(data, from, to) {
+  a <- year_data(data, from)
+  b <- year_data(data, to)
+  b <- b[match(a$nama, b$nama), ]
+  data.frame(nama = a$nama, wilayah = a$wilayah, d_miskin = b$persen_miskin - a$persen_miskin,
+             d_gini = b$gini_total - a$gini_total)
+}
+
 # Correlation --------------------------------------------------------------------------------
 
 cor_test <- function(data, year, x, y) {

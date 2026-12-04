@@ -25,13 +25,15 @@ testServer(app, {
   }
   ik <- c("ik_title", "ik_map", "ik_rank", "ik_trend", "ik_table", "ik_prov", "ik_figs")
   bd <- c("bd_pos_title", "bd_pos", "bd_trend_title", "bd_trend", "bd_kd_title", "bd_kd")
-  pl <- c("pl_scatter", "pl_relation", "pl_pairs", "pl_anova", "pl_island", "pl_reg_text", "pl_reg", "pl_bump")
-  all_outputs <- c(ik, bd, pl, "kl_map", "rail_prov")
+  pl <- c("pl_scatter", "pl_relation", "pl_pairs", "pl_anova", "pl_island", "pl_reg_text", "pl_reg", "pl_bump",
+          "pl_change_title", "pl_change_names", "pl_change", "pl_urban_title", "pl_urban")
+  all_outputs <- c(ik, bd, pl, "kl_map")
   last <- max(YEARS)
 
   session$setInputs(page = "ikhtisar", prov = "", ik_key = "gini_total", ik_year = last, ik_view = "peta",
                     bd_prov = COMPARE_DEFAULT, bd_year = last, bd_key = "gini_total",
-                    pl_year = last, pl_x = "persen_miskin", pl_y = "gini_total", pl_color = "pulau", pl_fit = TRUE)
+                    pl_year = last, pl_x = "persen_miskin", pl_y = "gini_total", pl_color = "pulau", pl_fit = TRUE,
+                    pl_from = YEARS[length(YEARS) - 1], pl_to = last)
   check(all_outputs, "start")
 
   # Ikhtisar: every indicator and year, for Indonesia and for a Javan and a Papuan province.
@@ -71,7 +73,7 @@ testServer(app, {
   # Every province chosen once, on every output that follows the chosen province.
   for (p in PROVINCES) {
     chosen(p)
-    check(c("ik_map", "ik_rank", "ik_trend", "ik_prov", "rail_prov", "bd_pos", "bd_trend", "bd_kd", "pl_island",
+    check(c("ik_map", "ik_rank", "ik_trend", "ik_prov", "bd_pos", "bd_trend", "bd_kd", "pl_island",
             "pl_scatter", "pl_bump", "kl_map"), p)
   }
 
@@ -82,6 +84,11 @@ testServer(app, {
   expect_chosen("", "back button")
   session$setInputs(ik_map_clicked_data = list(name = "Aceh"))
   expect_chosen("Aceh", "map click")
+  # A second click on the chosen province undoes the choice; a click elsewhere chooses again.
+  session$setInputs(ik_map_clicked_data = list(name = "Aceh", again = TRUE))
+  expect_chosen("", "second click on the chosen province")
+  session$setInputs(ik_map_clicked_data = list(name = "Aceh"))
+  expect_chosen("Aceh", "map click after undo")
   session$setInputs(ik_rank_clicked_data = list(value = list(0.3, "Riau", "0,301")))
   expect_chosen("Riau", "ranking click")
   session$setInputs(ik_trend_clicked_serie = "Papua")
@@ -132,6 +139,21 @@ testServer(app, {
     }
   }
   session$setInputs(pl_pair = "ipm|rata_lama_sekolah")
+
+  # Patterns, plan 14: every year pair of the change chart, clicks on a changed province and on an island row.
+  # Every pair of years, including the same year and a reversed pair, which keep the last valid chart.
+  for (f in YEARS) for (t in YEARS) {
+    session$setInputs(pl_from = f, pl_to = t)
+    check(c("pl_change_title", "pl_change_names"), paste(f, t))
+    if (f < t) check("pl_change", paste(f, t))
+  }
+  session$setInputs(pl_from = YEARS[length(YEARS) - 1], pl_to = last)
+  session$setInputs(pl_change_clicked_data = list(name = "Jambi"))
+  expect_chosen("Jambi", "change chart click")
+  for (w in REGIONS) {
+    session$setInputs(pl_urban_clicked_data = list(name = w))
+    check(c("pl_urban", "pl_scatter"), paste("urban", w))
+  }
 
   # Kelompok: each group highlighted, then cleared by a second press.
   for (i in seq_along(GROUP_POLICY)) for (press in 1:2) {

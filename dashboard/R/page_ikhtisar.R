@@ -74,9 +74,9 @@ ikhtisar_server <- function(input, output, session, chosen) {
     bindCache(key(), chosen(), trend_narrow())
   output$ik_table <- reactable::renderReactable(province_table(year(), key()))
 
-  observeEvent(input$ik_map_clicked_data, chosen(input$ik_map_clicked_data$name))
-  observeEvent(input$ik_rank_clicked_data, chosen(input$ik_rank_clicked_data$value[[2]]))
-  observeEvent(input$ik_trend_clicked_serie, if (input$ik_trend_clicked_serie %in% PROVINCES) chosen(input$ik_trend_clicked_serie))
+  observeEvent(input$ik_map_clicked_data, toggle_province(chosen, input$ik_map_clicked_data$name))
+  observeEvent(input$ik_rank_clicked_data, toggle_province(chosen, input$ik_rank_clicked_data$value[[2]]))
+  observeEvent(input$ik_trend_clicked_serie, toggle_province(chosen, input$ik_trend_clicked_serie))
   observeEvent(reactable::getReactableState("ik_table", "selected"), {
     row <- reactable::getReactableState("ik_table", "selected")
     if (length(row)) chosen(table_rows(year(), key())$Provinsi[row])
@@ -139,7 +139,7 @@ rank_chart <- function(values, key, chosen, ref) {
 trend_all_chart <- function(key, chosen, narrow = FALSE) {
   i <- indicator(key)
   line <- function(name, values, color, width, dashed = FALSE, label = FALSE, z = 1) list(
-    type = "line", name = name, z = z, symbolSize = if (width > 1) 7 else 3, smooth = FALSE,
+    type = "line", name = name, z = z, symbolSize = if (width > 2) 7 else 3, smooth = FALSE,
     lineStyle = list(color = color, width = width, type = if (dashed) "dashed" else "solid"),
     itemStyle = list(color = color),
     emphasis = list(focus = "series", lineStyle = list(width = max(width, 3))),
@@ -148,9 +148,14 @@ trend_all_chart <- function(key, chosen, narrow = FALSE) {
     data = lapply(seq_along(YEARS), function(j) list(
       value = values[j], tooltip = list(formatter = sprintf("%s, %d: %s", name, YEARS[j], fmt_value(values[j], key)))))
   )
+  # One soft colour per province, handed out in the order of the last year's value so lines that end next to each other
+  # differ most; Indonesia and the chosen province stay the strong lines.
+  last <- year_data(DATA, max(YEARS))
+  order_now <- last$nama[order(last[[key]])]
+  colors <- setNames(line_colors(length(order_now), soft = 0.6), order_now)
   rows <- lapply(PROVINCES, function(p) {
     v <- vapply(YEARS, function(y) DATA[[key]][DATA$nama == p & DATA$tahun == y], 0)
-    if (p == chosen) line(p, v, SG$verm, 4, label = TRUE, z = 4) else line(p, v, mix_hex(SG$ultra, SG$leaf, 0.35), 1)
+    if (p == chosen) line(p, v, SG$verm, 4, label = TRUE, z = 4) else line(p, v, colors[[p]], 1.2)
   })
   nat <- vapply(YEARS, function(y) indonesia_value(key, y)$value, 0)
   series <- c(rows, list(line(indonesia_value(key, max(YEARS))$label, nat, SG$ink, 3, dashed = TRUE, label = TRUE, z = 3)))
@@ -214,7 +219,9 @@ province_panel <- function(name, key, year, values) {
             unlist(lapply(others, function(k) list(tags$dt(indicator(k)$short), tags$dd(fmt_value(row[[k]], k)))),
                    recursive = FALSE)),
     tags$p(class = "prov-group", tags$span("Kelompok"), group),
-    actionButton("ik_compare", "Bandingkan", class = "btn-hue")
+    # The way back to Indonesia sits with the province it leaves (plan 14, 3.4); the rail no longer repeats the panel.
+    tags$div(class = "prov-actions", actionButton("ik_compare", "Bandingkan", class = "btn-hue"),
+             actionButton("back_id", "Kembali ke Indonesia", class = "btn-back"))
   )
 }
 

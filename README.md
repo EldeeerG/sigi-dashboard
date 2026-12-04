@@ -8,9 +8,11 @@ Four pages:
 
 - **Overview**: the chosen indicator on a map, a ranking, a trend of all provinces or a table, with Indonesia or a
   chosen province beside it.
-- **Compare**: up to three provinces against the 38 and against Indonesia.
+- **Compare**: up to three provinces against the 38 and against Indonesia, with the lowest and highest province and their
+  ratio for each indicator.
 - **Patterns**: any two indicators against each other, island differences (ANOVA), what moves with inequality
-  (regression), the ten most unequal provinces over time.
+  (regression), poverty change against inequality change between two years, urban against rural inequality by island,
+  the ten most unequal provinces over time.
 - **Clusters**: three groups of provinces from k-means, with their profiles and members.
 
 Public link: https://sigi-id.shinyapps.io/indonesia (the account name `sigi` was taken).
@@ -80,7 +82,9 @@ any deviation.
 
 ## Status
 
-4 December 2026: stages 1 to 6 done; tests pass (`test_server.R` 2672 outputs, 0 failures; browser checks 14 of 14;
-no overflow at 1366, 1024 and 375 px). Next: hover labels on the Overview trend (T06-010). Deferred: an extra
-visualisation (T06-006). Not yet deployed: waits for the shinyapps.io account (T04-009). Freeze 6 December, upload
-9 December, demo 10 December.
+4 December 2026: stages 1 to 7 done and deployed to https://sigi-id.shinyapps.io/indonesia/. Stage 7 (plan 14)
+completed research question 1: the gap between provinces, urban against rural inequality by island, and provinces where
+poverty fell while inequality rose. Tests pass (`test_server.R` 2690 outputs, 0 failures; browser checks 14 of 14 at
+1366 x 700 and 375 x 812; no overflow at 1366, 1024 and 375 px). Next: hover labels on the Overview trend (T06-010), a
+backup screen recording of the demo, and a test on the demo laptop. Freeze 6 December, upload 9 December, demo
+10 December.

@@ -59,12 +59,14 @@ bandingkan_server <- function(input, output, session, chosen) {
 
   observeEvent(input$bd_pos_clicked_data, {
     name <- input$bd_pos_clicked_data$name
-    if (name %in% PROVINCES) chosen(name)
+    toggle_province(chosen, name)
   })
 }
 
 # Each indicator as a row from the lowest province (left) to the highest (right) over all three years, so moving the
-# year moves the dots. Grey dots are all 38 provinces; the compared ones are drawn on top in their colours.
+# year moves the dots. Grey dots are all 38 provinces; the compared ones are drawn on top in their colours. The right
+# edge gives how many times the highest province is the lowest: the gap between provinces of research question 1
+# (plan 14, 3.1). The two provinces are named in the tooltips of the end dots.
 position_chart <- function(picked, year, chosen = "") {
   colors <- compare_colors(picked, chosen)
   d <- year_data(DATA, year)
@@ -88,6 +90,9 @@ position_chart <- function(picked, year, chosen = "") {
     list(name = ref$label, value = list(scale01(k, ref$value), labels[[k]]),
          tooltip = list(formatter = sprintf("%s<br>%s: %s", ref$label, labels[[k]], fmt_value(ref$value, k))))
   })
+  ratios <- vapply(COMPARE_KEYS, function(k) {
+    sprintf("%s kali", fmt_num(max(d[[k]], na.rm = TRUE) / min(d[[k]], na.rm = TRUE), 1))
+  }, "")
   series <- c(
     list(list(type = "scatter", name = "38 provinsi", data = Filter(Negate(is.null), everyone), symbolSize = 9,
               itemStyle = list(color = mix_hex(SG$ink, SG$leaf, 0.18)), z = 1)),
@@ -105,9 +110,14 @@ position_chart <- function(picked, year, chosen = "") {
                     data = as.list(c("38 provinsi", "Indonesia", picked))),
       grid = list(left = 8, right = 16, top = 40, bottom = 8, containLabel = TRUE),
       xAxis = list(type = "value", min = -0.03, max = 1.03, axisLabel = list(show = FALSE), splitLine = list(show = FALSE)),
-      yAxis = list(type = "category", data = unname(labels), inverse = TRUE,
-                   axisLabel = list(fontSize = 13, color = SG$ink), axisLine = list(show = FALSE),
-                   splitLine = list(show = TRUE, lineStyle = list(color = SG$line))),
+      yAxis = list(
+        list(type = "category", data = unname(labels), inverse = TRUE,
+             axisLabel = list(fontSize = 13, color = SG$ink), axisLine = list(show = FALSE),
+             splitLine = list(show = TRUE, lineStyle = list(color = SG$line))),
+        list(type = "category", data = as.list(unname(ratios)), inverse = TRUE, position = "right",
+             axisLabel = list(fontSize = 13, fontWeight = 700, color = SG$ink), axisLine = list(show = FALSE),
+             axisTick = list(show = FALSE), splitLine = list(show = FALSE))
+      ),
       tooltip = list(trigger = "item"),
       series = pad_series(series, 2 + 3)
     )) |>

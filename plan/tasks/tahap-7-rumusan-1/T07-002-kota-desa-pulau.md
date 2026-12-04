@@ -3,7 +3,7 @@
 | Item | Nilai |
 |---|---|
 | Tahap | 7: menutup celah rumusan masalah 1 |
-| Status | belum |
+| Status | selesai |
 | Dependensi | tidak ada |
 | Estimasi | 1 jam |
 
@@ -25,3 +25,10 @@ Plan 14 bagian 2 dan 3.2. Rata-rata per pulau dari `data_bersih.csv`; DKI Jakart
 Kota-desa per provinsi (sudah ada di Compare).
 
 ## Hasil
+Selesai 4 Desember 2026.
+- `urban_rural_by_island()` di `analysis.R` dengan tes: Jawa 0,382 lawan 0,297; Maluku-Papua 0,274 lawan 0,357; lima
+  pulau kota lebih tinggi.
+- Lembar "Di 5 pulau Gini Ratio kota lebih tinggi dari desa; Maluku-Papua sebaliknya, 2026" di Patterns: dumbbell per
+  pulau dengan warna pulau, label kota dan desa di kiri-kanan titik, klik pulau menyaring scatter.
+- Penyimpangan: rata-rata hanya memakai provinsi yang punya angka kota dan desa. Versi pertama memasukkan DKI Jakarta ke
+  rata-rata kota Jawa (0,391), sehingga kedua rata-rata tidak membandingkan provinsi yang sama.

@@ -60,6 +60,16 @@ bisa dipilih, bawaan tahun terakhir dan sebelumnya. Klik titik memilih provinsi.
 Tampilan ini menjawab kebutuhan yang sama dengan usulan "Perubahan" di plan 13 bagian 3.11 (siapa membaik, siapa
 memburuk), jadi T06-006 dibatalkan dan diganti T07-003.
 
+### 3.4 Permintaan tambahan selama tahap 7 (4 Desember)
+- Tren di Overview dan bump chart tidak satu warna (T07-005, lalu diperjelas di T07-008): tiap garis berwarna sendiri,
+  38 warna di Tren dan 10 di bump chart, hue dibagi rata dan tidak memakai rentang merah-oranye vermilion yang khusus
+  untuk provinsi pilihan. Warna tetangga dibuat berjauhan supaya garis yang berdekatan tidak tertukar.
+- Kaki halaman rata tengah (T07-005).
+- Blok "Provinsi pilihan" di rel dihapus karena mengulang panel provinsi di Overview; tombol "Kembali ke Indonesia" pindah
+  ke panel itu, di samping "Bandingkan" (T07-006).
+- Scatter perubahan memakai dua kotak tahun ("dari" dan "ke") dengan segitiga naik-turun, bukan chip pasangan tahun,
+  supaya tetap bisa dipakai bila datanya puluhan tahun (T07-007).
+
 ## 4. Task tahap 7
 
 | ID | Judul | Isi | Estimasi |
@@ -68,6 +78,12 @@ memburuk), jadi T06-006 dibatalkan dan diganti T07-003.
 | T07-002 | Kota lawan desa per pulau | 3.2 | 1 jam |
 | T07-003 | Kemiskinan turun, ketimpangan naik | 3.3 | 1,5 jam |
 | T07-004 | Uji, sisir, tinjauan, deploy ulang | Ketiga tes, cek browser, sapuan tiga ukuran, dokumen, deploy | 1 jam |
+| T07-005 | Warna Tren dan bump, kaki halaman | 3.4 | 30 menit |
+| T07-006 | Rel tanpa blok provinsi pilihan | 3.4 | 30 menit |
+| T07-007 | Tahun awal dan akhir sebagai kotak tahun | 3.4 | 45 menit |
+| T07-008 | Satu warna per garis | 3.4 | 45 menit |
+| T07-009 | Panel ponsel, batal pilih, label scatter | 3.4 | 45 menit |
+| T07-010 | Tanpa label ujung di grafik posisi | 3.4 | 15 menit |
 
 Rincian di `tasks/tahap-7-rumusan-1/`. Target selesai Sabtu 5 Desember, sebelum dashboard dibekukan Minggu siang.
 
@@ -92,3 +108,7 @@ Terjawab 4 Desember 2026; jawaban di bawah tiap pertanyaan.
 
 - 4 Desember 2026: dibuat.
 - 4 Desember 2026: jawaban Pertanyaan Terbuka dimasukkan ke 3.1 dan 3.3.
+- 4 Desember 2026: permintaan tambahan user selama tahap 7 dicatat sebagai 3.4 dan T07-005 sampai T07-008.
+- 4 Desember 2026: catatan user berikutnya dicatat sebagai T07-009 (cara membatalkan pilihan provinsi; bug panel Overview di
+  HP yang ditemukan saat tes; label scatter terpotong) dan T07-010 (nama di titik ujung grafik posisi dihapus karena
+  warna dan letak sudah cukup; ini mengubah 3.1: rasio tetap, nama ujung pindah ke tooltip).

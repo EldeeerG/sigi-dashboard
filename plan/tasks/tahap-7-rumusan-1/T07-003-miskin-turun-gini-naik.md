@@ -3,7 +3,7 @@
 | Item | Nilai |
 |---|---|
 | Tahap | 7: menutup celah rumusan masalah 1 |
-| Status | belum |
+| Status | selesai |
 | Dependensi | tidak ada |
 | Estimasi | 1,5 jam |
 
@@ -26,3 +26,11 @@ Plan 14 bagian 2 dan 3.3; letaknya lembar baru di Patterns (jawaban user 4 Desem
 Perubahan untuk indikator lain.
 
 ## Hasil
+Selesai 4 Desember 2026.
+- `change_between()` di `analysis.R` dengan tes (enam provinsi 2025 ke 2026).
+- Lembar di Patterns: judul temuan, nama keenam provinsi dalam satu kalimat, scatter perubahan dengan kuadran kiri atas
+  disorot, garis nol, Indonesia sebagai belah ketupat, klik titik memilih provinsi.
+- Penyimpangan: nama provinsi di titik diganti satu kalimat di bawah judul, karena label di dekat titik nol saling tindih.
+  Pilihan tahun menjadi dua kotak tahun (T07-007). Input sempat bernama `pl_change`, sama dengan output grafik, sehingga
+  echarts menggambar di atas chip; diganti `pl_span`, lalu kotak tahun `pl_from` dan `pl_to`.
+- T06-006 dibatalkan, diganti tugas ini.

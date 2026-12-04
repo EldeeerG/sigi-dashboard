@@ -47,7 +47,6 @@ server <- function(input, output, session) {
     updateSelectizeInput(session, "prov", selected = "")
   })
   # The rail keeps the chosen province in view on every page, with a way back to Indonesia.
-  output$rail_prov <- renderUI(province_block(chosen()))
   observeEvent(input$back_id, chosen(""))
 
   ikhtisar_server(input, output, session, chosen)
@@ -58,8 +57,11 @@ server <- function(input, output, session) {
 
   # The other pages draw in the background while the visitor reads Ikhtisar, so switching page shows them at once
   # instead of waiting a second for their first render.
-  for (id in c("bd_pos_title", "bd_pos", "bd_trend_title", "bd_trend", "bd_kd_title", "bd_kd", "pl_scatter", "pl_relation",
-              "pl_pairs", "pl_anova", "pl_island", "pl_reg_text", "pl_reg", "pl_bump", "kl_map")) {
+  # ik_prov too: on a phone, a province chosen on another page left the Overview panel marked hidden after returning,
+  # so it never redrew (plan 14, T07-009).
+  for (id in c("ik_prov", "bd_pos_title", "bd_pos", "bd_trend_title", "bd_trend", "bd_kd_title", "bd_kd", "pl_scatter", "pl_relation",
+              "pl_pairs", "pl_anova", "pl_island", "pl_reg_text", "pl_reg", "pl_bump", "pl_change_title", "pl_change",
+              "pl_urban_title", "pl_urban", "kl_map")) {
     outputOptions(output, id, suspendWhenHidden = FALSE)
   }
 }

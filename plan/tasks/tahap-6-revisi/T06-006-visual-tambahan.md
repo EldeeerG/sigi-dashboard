@@ -3,7 +3,7 @@
 | Item | Nilai |
 |---|---|
 | Tahap | 6: revisi setelah percobaan 4 Desember sore |
-| Status | belum (ditunda user) |
+| Status | dibatalkan (diganti T07-003) |
 | Dependensi | T06-003 |
 | Estimasi | 1,5 jam |
 
@@ -23,3 +23,4 @@ Plan 13 bagian 3.11; isi mengikuti jawaban Pertanyaan Terbuka nomor 2.
 Visualisasi lain di luar pilihan user.
 
 ## Hasil
+Dibatalkan 4 Desember 2026: kebutuhan "siapa membaik, siapa memburuk" dijawab scatter perubahan T07-003 (plan 14).

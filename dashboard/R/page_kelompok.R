@@ -36,7 +36,7 @@ kelompok_server <- function(input, output, session, chosen) {
   lapply(seq_along(PROVINCES), function(i) observeEvent(input[[paste0("kl_m_", i)]], chosen(PROVINCES[i])))
   observeEvent(input$kl_map_clicked_data, {
     name <- input$kl_map_clicked_data$name
-    if (name %in% PROVINCES) chosen(name)
+    toggle_province(chosen, name)
   })
 }
 

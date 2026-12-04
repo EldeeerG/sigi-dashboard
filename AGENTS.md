@@ -31,7 +31,7 @@ lowest.
 | `dashboard/tests/` | `test_analysis.R`, `test_server.R`, screenshot evidence per stage in `bukti/` |
 | `tools/` | Data preparation, precompute, report figures, and browser checks (`series_check.R`, `overflow_check.R`, `shot.R`) |
 | `figures/` | PNG figures for the report and poster, from `tools/export_figures.R` |
-| `plan/` | Plans in Indonesian (`01` to `13`) and one file per task under `plan/tasks/` |
+| `plan/` | Plans in Indonesian (`01` to `14`) and one file per task under `plan/tasks/` |
 | `DESIGN.md`, `PRODUCT.md`, `.impeccable/` | Design system, product brief, design reviews |
 
 Shiny loads `dashboard/R/` in alphabetical order before `app.R`; objects shared across pages live in `zz_globals.R` so
@@ -68,13 +68,14 @@ After changing analysis code, rerun `tools/precompute.R`; after changing figure 
   values sent to echarts must be lists (`as.list()`), and model coefficients unnamed (`unname()`).
 
 Each of these, with its reason and the evidence behind it (measurements, tests, data sources), is in
-`docs/decisions.md`; the full discussion is in `plan/09-redesain-total.md` to `plan/13-revisi-tahap-6.md`. Read
+`docs/decisions.md`; the full discussion is in `plan/09-redesain-total.md` to `plan/14-rumusan-1.md`. Read
 `docs/decisions.md` before proposing to change a decision.
 
 ## Status (4 December 2026)
 
-- Stages 1 to 6 done; `plan/tasks/tahap-6-revisi/_index.md` lists the latest tasks.
-- Planned next: hover labels on the Overview trend view (T06-010). Deferred: an extra visualisation (T06-006).
+- Stages 1 to 7 done; stage 7 (plan 14) completed research question 1. `plan/tasks/tahap-7-rumusan-1/_index.md` lists
+  the latest tasks.
+- Planned next: hover labels on the Overview trend view (T06-010), a backup demo recording, a test on the demo laptop.
 - Deployed to https://sigi-id.shinyapps.io/indonesia (T04-009); the account name `sigi` was taken.
 - Timeline: freeze 6 December, upload 9 December, demo 10 December.
 

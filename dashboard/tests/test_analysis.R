@@ -120,6 +120,27 @@ test_that("robustness: ANOVA significant every year, regression holds without DK
   expect_true(all(rb$regression$p_pengeluaran < 0.05))
 })
 
+test_that("urban and rural Gini per island match the progress report (plan 14)", {
+  u <- urban_rural_by_island(data, 2026)
+  expect_equal(nrow(u), 6)
+  mp <- u[u$wilayah == "Maluku-Papua", ]
+  expect_equal(round(mp$kota, 3), 0.274)
+  expect_equal(round(mp$desa, 3), 0.357)
+  expect_equal(sum(u$selisih > 0), 5)
+  expect_equal(u$wilayah[1], "Jawa")
+  # Jawa without DKI Jakarta, which has no rural figure: urban 0,382 against rural 0,297.
+  jw <- u[u$wilayah == "Jawa", ]
+  expect_equal(round(c(jw$kota, jw$desa), 3), c(0.382, 0.297))
+})
+
+test_that("six provinces saw poverty fall and Gini rise, March 2025 to March 2026 (plan 14)", {
+  ch <- change_between(data, 2025, 2026)
+  expect_equal(nrow(ch), 38)
+  both <- sort(ch$nama[ch$d_miskin < 0 & ch$d_gini > 0])
+  expect_equal(both, sort(c("Jambi", "Kalimantan Selatan", "Nusa Tenggara Timur", "Papua Barat", "Sulawesi Utara",
+                            "Sumatera Barat")))
+})
+
 test_that("formatting follows plan 03 section 4", {
   expect_equal(fmt_value(0.435, "gini_total"), "0,435")
   expect_equal(fmt_value(3.96, "persen_miskin"), "3,96%")

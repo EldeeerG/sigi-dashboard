@@ -36,6 +36,17 @@ pola_ui <- function() {
                    tags$h2(class = "leaf-title", "Bila faktor lain sama"),
                    uiOutput("pl_reg_text"),
                    echarts4rOutput("pl_reg", height = "240px")),
+      tags$section(class = "leaf pl-change",
+                   tags$h2(class = "leaf-title", textOutput("pl_change_title", inline = TRUE)),
+                   uiOutput("pl_change_names"),
+                   # Two year boxes rather than a list of year pairs, so the control holds however many years the data
+                   # covers (plan 14, 3.4).
+                   tags$div(class = "span-pick", tags$span("dari"), year_input("pl_from", YEARS[length(YEARS) - 1], play = FALSE),
+                            tags$span("ke"), year_input("pl_to", max(YEARS), play = FALSE)),
+                   echarts4rOutput("pl_change", height = "400px")),
+      tags$section(class = "leaf pl-urban",
+                   tags$h2(class = "leaf-title", textOutput("pl_urban_title", inline = TRUE)),
+                   echarts4rOutput("pl_urban", height = "400px")),
       tags$section(class = "leaf pl-bump",
                    tags$h2(class = "leaf-title", "Sepuluh provinsi paling timpang, 2024-2026"),
                    echarts4rOutput("pl_bump", height = "420px"))
@@ -52,7 +63,7 @@ pola_server <- function(input, output, session, chosen) {
     bindCache(year(), axes(), chosen(), island(), input$pl_color, input$pl_fit)
   observeEvent(input$pl_scatter_clicked_data, {
     name <- input$pl_scatter_clicked_data$name
-    if (name %in% PROVINCES) chosen(name)
+    toggle_province(chosen, name)
   })
   output$pl_relation <- renderUI(relation_text(year(), axes(), input$pl_fit))
 
@@ -76,15 +87,41 @@ pola_server <- function(input, output, session, chosen) {
   observeEvent(input$pl_island_clicked_data, {
     d <- input$pl_island_clicked_data
     if (identical(input$pl_island_clicked_serie, "Rata-rata")) island(if (identical(island(), d$name)) "" else d$name)
-    else if (d$name %in% PROVINCES) chosen(d$name)
+    else toggle_province(chosen, d$name)
   })
 
   output$pl_reg_text <- renderUI(regression_text(year()))
   output$pl_reg <- renderEcharts4r(regression_chart(year())) |> bindCache(year())
 
+  # Poverty change against Gini change between two years; the quadrant "poverty down, Gini up" answers part of
+  # research question 1 (plan 14, 3.3).
+  from <- year_control(input, session, "pl_from", YEARS[length(YEARS) - 1])
+  to <- year_control(input, session, "pl_to", max(YEARS))
+  span <- reactive(c(from(), to()))
+  output$pl_change_title <- renderText(change_title(span()))
+  output$pl_change_names <- renderUI(change_names(span()))
+  # While the first year is not before the second, the title asks for that and the chart keeps the last valid pair.
+  output$pl_change <- renderEcharts4r({
+    req(span()[1] < span()[2])
+    change_chart(span(), chosen())
+  }) |> bindCache(span(), chosen())
+  observeEvent(input$pl_change_clicked_data, {
+    name <- input$pl_change_clicked_data$name
+    toggle_province(chosen, name)
+  })
+
+  # Urban against rural Gini Ratio per island (plan 14, 3.2); a click on an island filters the scatter like the island
+  # chart does.
+  output$pl_urban_title <- renderText(urban_title(year()))
+  output$pl_urban <- renderEcharts4r(urban_chart(year(), island())) |> bindCache(year(), island())
+  observeEvent(input$pl_urban_clicked_data, {
+    w <- input$pl_urban_clicked_data$name
+    if (w %in% REGIONS) island(if (identical(island(), w)) "" else w)
+  })
+
   output$pl_bump <- renderEcharts4r(bump_chart(chosen())) |> bindCache(chosen())
   observeEvent(input$pl_bump_clicked_serie, {
-    if (input$pl_bump_clicked_serie %in% PROVINCES) chosen(input$pl_bump_clicked_serie)
+    toggle_province(chosen, input$pl_bump_clicked_serie)
   })
 }
 
@@ -205,6 +242,8 @@ island_chart <- function(year, chosen, island, narrow = FALSE) {
 # Two indicators against each other for one year, coloured by island or by group, with Indonesia's figures as a
 # crosshair and an optional least-squares line. The year sits large behind the points and changes as it plays.
 scatter_chart <- function(year, axes, chosen, island, color_by = "pulau", fit = TRUE) {
+  # Round axis ends, so the first and last ticks are numbers a reader would write.
+  pad <- function(v) range(pretty(range(DATA[[v]], na.rm = TRUE)))
   d <- year_data(DATA, year)
   x <- axes[["x"]]
   y <- axes[["y"]]
@@ -222,7 +261,9 @@ scatter_chart <- function(year, axes, chosen, island, color_by = "pulau", fit = 
                                                    fmt_value(rows[[x]][r], x), indicator(y)$short, fmt_value(rows[[y]][r], y)))),
              if (faded) list(itemStyle = list(opacity = 0.15)),
              if (picked) list(itemStyle = list(color = SG$verm, borderColor = SG$ink, borderWidth = 2),
-                              label = list(show = TRUE, formatter = rows$nama[r], position = "top", color = SG$ink, fontWeight = 700)))
+                              label = list(show = TRUE, formatter = rows$nama[r], position = "top", color = SG$ink, fontWeight = 700,
+                                           # Near either edge the name runs inward, so it is never cut off.
+                                           align = edge_align(rows[[x]][r], pad(x)))))
          }))
   })
   rx <- indonesia_value(x, year)
@@ -242,8 +283,7 @@ scatter_chart <- function(year, axes, chosen, island, color_by = "pulau", fit = 
   series <- c(pad_series(series, 6),
               list(list(type = "line", name = "Garis tren", data = trend, symbol = "none", silent = TRUE, z = 1,
                         tooltip = list(show = FALSE), lineStyle = list(color = SG$ink2, width = 2))))
-  # Round axis ends, so the first and last ticks are numbers a reader would write.
-  pad <- function(v) range(pretty(range(DATA[[v]], na.rm = TRUE)))
+
   e_charts(dispose = FALSE) |>
     e_list(list(
       graphic = list(list(type = "text", left = "center", top = "middle", z = 0, silent = TRUE,
@@ -323,10 +363,12 @@ bump_chart <- function(chosen) {
   }))
   last <- ranks[ranks$tahun == max(YEARS), ]
   lead <- union(last$nama[order(last$rank)][1:10], if (nzchar(chosen)) chosen)
+  # Ten different colours in rank order, so neighbouring lines differ most; vermilion for the chosen province.
+  colors <- setNames(line_colors(length(lead)), lead)
   series <- lapply(lead, function(p) {
     r <- ranks[ranks$nama == p, ]
     r <- r[order(r$tahun), ]
-    color <- if (p == chosen) SG$verm else SG$grass
+    color <- if (p == chosen) SG$verm else colors[[p]]
     list(type = "line", name = p, z = if (p == chosen) 4 else 2, symbolSize = 8, labelLayout = list(moveOverlap = "shiftY"),
          lineStyle = list(width = if (p == chosen) 4 else 2.5, color = color),
          itemStyle = list(color = color),
@@ -367,4 +409,130 @@ ref_mark <- function(axis, ref, key) {
   c(setNames(list(ref$value), axis),
     list(label = list(formatter = paste(ref$label, fmt_value(ref$value, key)), position = "insideEndTop", color = SG$ink,
                       fontWeight = 700, fontSize = 11, backgroundColor = SG$leaf, padding = c(1, 3))))
+}
+
+change_title <- function(span) {
+  if (span[1] >= span[2]) return("Pilih tahun awal yang lebih dulu dari tahun akhir")
+  ch <- change_between(DATA, span[1], span[2])
+  n <- sum(ch$d_miskin < 0 & ch$d_gini > 0, na.rm = TRUE)
+  if (n == 0) return(sprintf("Tidak ada provinsi yang kemiskinannya turun sementara Gini Ratio-nya naik, %d ke %d",
+                             span[1], span[2]))
+  sprintf("%d provinsi kemiskinannya turun tetapi Gini Ratio-nya naik, %d ke %d", n, span[1], span[2])
+}
+
+# Each province as a point: how much its poverty rate and its Gini Ratio changed between two years. The upper left
+# quadrant (poverty down, Gini up) is shaded and its provinces are named; Indonesia is the diamond.
+change_chart <- function(span, chosen = "") {
+  ch <- change_between(DATA, span[1], span[2])
+  ch <- ch[complete.cases(ch$d_miskin, ch$d_gini), ]
+  odd <- ch$d_miskin < 0 & ch$d_gini > 0
+  nat_from <- NATIONAL[NATIONAL$tahun == span[1], ]
+  nat_to <- NATIONAL[NATIONAL$tahun == span[2], ]
+  nat <- c(nat_to$persen_miskin - nat_from$persen_miskin, nat_to$gini_total - nat_from$gini_total)
+  xlim <- range(pretty(c(ch$d_miskin, nat[1], 0)))
+  ylim <- range(pretty(c(ch$d_gini, nat[2], 0)))
+  point <- function(r) {
+    picked <- ch$nama[r] == chosen
+    c(list(name = ch$nama[r], value = c(ch$d_miskin[r], ch$d_gini[r]),
+           tooltip = list(formatter = sprintf("%s<br>Penduduk miskin %s poin persen<br>Gini Ratio %s", ch$nama[r],
+                                              fmt_signed(ch$d_miskin[r], 2), fmt_signed(ch$d_gini[r], 3)))),
+      if (picked) list(itemStyle = list(color = SG$verm, borderColor = SG$ink, borderWidth = 2), symbolSize = 16),
+      if (picked) list(label = list(show = TRUE, position = "right", formatter = short_name(ch$nama[r]), fontSize = 11,
+                                    fontWeight = 700, color = SG$verm)))
+  }
+  e_charts(dispose = FALSE) |>
+    e_list(list(
+      grid = list(left = 40, right = 24, top = 16, bottom = 40, containLabel = TRUE),
+      xAxis = list(type = "value", min = xlim[1], max = xlim[2], name = "Perubahan penduduk miskin (poin persen)",
+                   nameLocation = "middle", nameGap = 28, axisLabel = list(formatter = AXIS_NUMBER),
+                   splitLine = list(show = FALSE), nameTextStyle = list(fontWeight = 700, color = SG$ink)),
+      yAxis = list(type = "value", min = ylim[1], max = ylim[2], name = "Perubahan Gini Ratio", nameLocation = "middle",
+                   nameGap = 50, nameRotate = 90, axisLabel = list(formatter = AXIS_NUMBER),
+                   nameTextStyle = list(fontWeight = 700, color = SG$ink)),
+      tooltip = list(trigger = "item"),
+      series = list(
+        list(type = "scatter", name = "Provinsi lain", symbolSize = 10, z = 2,
+             itemStyle = list(color = mix_hex(SG$ink, SG$leaf, 0.3)),
+             data = lapply(which(!odd), point),
+             markArea = list(silent = TRUE, itemStyle = list(color = mix_hex(SG$grass, SG$leaf, 0.12)),
+                             label = list(show = TRUE, position = "insideTopLeft", color = SG$ink2, fontSize = 11,
+                                          formatter = "Kemiskinan turun, Gini Ratio naik"),
+                             data = list(list(list(xAxis = xlim[1], yAxis = 0), list(xAxis = 0, yAxis = ylim[2])))),
+             markLine = list(silent = TRUE, symbol = "none", label = list(show = FALSE),
+                             lineStyle = list(color = SG$ink, type = "solid", width = 1),
+                             data = list(list(xAxis = 0), list(yAxis = 0)))),
+        list(type = "scatter", name = "Kemiskinan turun, Gini Ratio naik", symbolSize = 12, z = 3,
+             itemStyle = list(color = SG$ink),
+             data = lapply(which(odd), point)),
+        list(type = "scatter", name = "Indonesia", symbol = "diamond", symbolSize = 15, z = 4,
+             itemStyle = list(color = SG$leaf, borderColor = SG$ink, borderWidth = 2),
+             label = list(show = TRUE, position = "left", formatter = "Indonesia", fontWeight = 700, color = SG$ink,
+                          fontSize = 11),
+             data = list(list(name = "Indonesia", value = nat,
+                              tooltip = list(formatter = sprintf("Indonesia<br>Penduduk miskin %s poin persen<br>Gini Ratio %s",
+                                                                 fmt_signed(nat[1], 2), fmt_signed(nat[2], 3))))))
+      )
+    )) |>
+    sg_chart()
+}
+
+# The provinces in the shaded quadrant, named once under the title: labels on the points crowd near zero.
+change_names <- function(span) {
+  if (span[1] >= span[2]) return(NULL)
+  ch <- change_between(DATA, span[1], span[2])
+  odd <- sort(ch$nama[ch$d_miskin < 0 & ch$d_gini > 0])
+  if (length(odd) == 0) return(NULL)
+  tags$p(class = "finding-sub", paste0(paste(short_name(odd), collapse = ", "), "."))
+}
+
+urban_title <- function(year) {
+  u <- urban_rural_by_island(DATA, year)
+  reversed <- u$wilayah[u$selisih < 0]
+  if (length(reversed) == 0) return(sprintf("Di keenam pulau Gini Ratio kota lebih tinggi dari desa, %d", year))
+  sprintf("Di %d pulau Gini Ratio kota lebih tinggi dari desa; %s sebaliknya, %d", sum(u$selisih > 0),
+          paste(reversed, collapse = " dan "), year)
+}
+
+# Mean urban (filled dot) and rural (ring) Gini Ratio per island, joined by a line in the island's colour, largest
+# urban lead on top. The x range covers every year, so playing the years moves the dots.
+urban_chart <- function(year, island = "") {
+  u <- urban_rural_by_island(DATA, year)
+  colors <- island_colors()
+  all <- do.call(rbind, lapply(YEARS, function(y) urban_rural_by_island(DATA, y)))
+  r <- range(c(all$kota, all$desa))
+  island_series <- lapply(REGIONS, function(w) {
+    row <- u[u$wilayah == w, ]
+    faded <- nzchar(island) && island != w
+    # The lower value's label sits left of its dot and the higher one's right, so labels stay on the island's row.
+    low <- if (row$desa <= row$kota) "desa" else "kota"
+    point <- function(v, where, symbol) list(
+      name = w, value = list(v, w), symbol = symbol,
+      label = list(show = TRUE, position = if (where == low) "left" else "right", distance = 10, fontSize = 11,
+                   color = SG$ink2,
+                   formatter = paste(where, fmt_value(v, "gini_kota"))),
+      tooltip = list(formatter = sprintf("%s, %s: %s", w, where, fmt_value(v, "gini_kota"))))
+    list(type = "line", name = w, symbolSize = 14, z = 3,
+         lineStyle = list(width = 4, color = colors[[w]], opacity = if (faded) 0.25 else 1),
+         itemStyle = list(color = colors[[w]], borderWidth = 3, opacity = if (faded) 0.25 else 1),
+         data = list(point(row$desa, "desa", "emptyCircle"), point(row$kota, "kota", "circle")))
+  })
+  e_charts(dispose = FALSE) |>
+    e_list(list(
+      grid = list(left = 8, right = 24, top = 16, bottom = 28, containLabel = TRUE),
+      # One step of 0,05 of room on the left, so the label left of the lowest dot clears the island names.
+      xAxis = list(type = "value", min = floor(r[1] * 20) / 20 - 0.05, max = ceiling(r[2] * 20) / 20,
+                   axisLabel = list(formatter = AXIS_NUMBER)),
+      yAxis = list(type = "category", data = as.list(u$wilayah), inverse = TRUE, axisLine = list(show = FALSE),
+                   axisTick = list(show = FALSE), axisLabel = list(fontSize = 12, color = SG$ink)),
+      tooltip = list(trigger = "item"),
+      legend = list(show = FALSE),
+      series = island_series
+    )) |>
+    sg_chart()
+}
+
+# Text alignment for a label over a point: right-aligned near the right end of the axis, left-aligned near the left.
+edge_align <- function(value, limits) {
+  at <- (value - limits[1]) / diff(limits)
+  if (at > 0.75) "right" else if (at < 0.25) "left" else "center"
 }

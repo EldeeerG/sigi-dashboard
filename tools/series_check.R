@@ -55,7 +55,12 @@ steps <- list(
                     const c = sc.counts('pl_scatter'); document.getElementById('pl_fit').click(); await sc.wait(1500); return c; })()",
   scroll_pairs = "sc.clickAll('#pl_pair .radio label')",
   bump_chosen = "(async () => { $('#prov')[0].selectize.setValue('Aceh'); await sc.wait(3000); return sc.counts('pl_bump'); })()",
-  bump_back = "(async () => { document.getElementById('back_id').click(); await sc.wait(3000); return sc.counts('pl_bump'); })()",
+  # The way back to Indonesia is on the Overview province panel (plan 14, 3.4).
+  bump_back = "(async () => { try { await sc.page('ikhtisar');
+               for (let i = 0; i < 60 && !document.getElementById('back_id'); i++) await sc.wait(250);
+               document.getElementById('back_id').click(); await sc.wait(2500);
+               await sc.page('pola'); await sc.wait(3000); return sc.counts('pl_bump'); }
+               catch (e) { return ['error: ' + e]; } })()",
   compare_one = "(async () => { await sc.page('bandingkan'); $('#bd_prov')[0].selectize.setValue(['Aceh']); await sc.wait(3500);
                  return [sc.counts('bd_pos'), sc.counts('bd_trend'), sc.counts('bd_kd')]; })()",
   city_village_jakarta = "(async () => { $('#bd_prov')[0].selectize.setValue(['DKI Jakarta']); await sc.wait(3500);

@@ -40,6 +40,9 @@ Selesai 4 Desember 2026.
   Yogyakarta), baris terpilih bertepi vermilion.
 - Baris kaki Indonesia: angka nasional BPS untuk Gini dan penduduk miskin, rata-rata 38 provinsi bertanda bintang untuk
   yang lain, keterangan "* rata-rata provinsi" di bawah kata Indonesia; tidak ikut berpindah saat diurutkan.
+- Kaki tabel: sel Provinsi dan Pulau tampil sebagai satu sel bertuliskan "Indonesia" dengan keterangan "* rata-rata
+  provinsi" di sampingnya (permintaan user). reactable tidak bisa menggabung sel kaki, jadi kedua kolom dibuat sama lebar
+  (145 px) dan isi sel Provinsi dilebarkan 200% di atas sel Pulau yang kosong; diperiksa di 1366 dan 1536.
 - Penyimpangan: judul "Pengangguran" sempat terpatah pada lebar 116 px; dikembalikan ke 124 px dan kolom Pulau
   dikecilkan.
 - `test_server.R` 2746 output, 0 gagal; overflow bersih; deploy ulang ke sigi-id.shinyapps.io/indonesia.

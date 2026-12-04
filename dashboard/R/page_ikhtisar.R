@@ -220,10 +220,13 @@ province_table <- function(year, key) {
   reactable::reactable(
     rows,
     columns = c(list(.selection = reactable::colDef(show = FALSE),
-                     Provinsi = reactable::colDef(minWidth = 150, sticky = "left", align = "center",
-                                                  footer = tags$div("Indonesia", tags$small(class = "foot-note", "* rata-rata provinsi")),
+                     # The footer's first cell spans Provinsi and Pulau (equal widths), since reactable cannot merge
+                     # footer cells; the Pulau footer stays empty underneath it.
+                     Provinsi = reactable::colDef(minWidth = 145, sticky = "left", align = "center",
+                                                  footer = tags$div(class = "foot-merge", "Indonesia",
+                                                                    tags$small(class = "foot-note", "* rata-rata provinsi")),
                                                   cell = function(value) short_name(value), style = list(whiteSpace = "nowrap")),
-                     Pulau = reactable::colDef(minWidth = 140, align = "center", style = list(whiteSpace = "nowrap"))),
+                     Pulau = reactable::colDef(minWidth = 145, align = "center", style = list(whiteSpace = "nowrap"))),
                 cols),
     pagination = FALSE, height = 470, highlight = TRUE, compact = TRUE,
     selection = "single", onClick = "select", defaultSortOrder = "desc",

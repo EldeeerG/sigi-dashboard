@@ -85,6 +85,13 @@ Maret, pengangguran per Februari".
 - Why: the chip a visitor clicks says Pengangguran; a different word in the title read as a different indicator.
 - Plan 13 (3.10).
 
+**The Overview table fits on a laptop and ends with Indonesia.** Short centred headers (full names in tooltips), units
+in the header rather than every cell, no selection circles or second search box, and Indonesia as a footer row that
+sorting never moves (national figures where BPS has them, the provincial average with a star elsewhere).
+- Evidence: the earlier table was 1425 px wide in a 990 px box at 1366 px, so 5 of 11 columns hid off to the right and a
+  header sat under the scrollbar; now 990 of 990.
+- Plan 14 (T07-013).
+
 ## Charts and map
 
 **echarts4r for charts and the map, not mapgl, leaflet or ggplot.**

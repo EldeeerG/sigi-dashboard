@@ -185,25 +185,54 @@ table_rows <- function(year, key) {
   out[order(-out[[key]], na.last = TRUE), ]
 }
 
+# Short headers with the full name in their tooltip, centred text, and widths that fit all eleven columns on a laptop
+# (plan 14, T07-013). A click on a row chooses the province; the selection column itself is hidden. Indonesia is the
+# footer row, so sorting never moves it: BPS national figures where they exist, else the 38-province average with a
+# star.
+# Long units (rupiah, years) move from the cells to the header, so every column fits.
+TABLE_HEADERS <- c(gini_total = "Gini", gini_kota = "Gini kota", gini_desa = "Gini desa", persen_miskin = "Miskin",
+                   pengeluaran_per_kapita = "Pengeluaran (ribu Rp)", ipm = "IPM", tpt = "Pengangguran",
+                   rata_lama_sekolah = "Sekolah (tahun)")
+TABLE_WIDTHS <- c(gini_total = 70, gini_kota = 74, gini_desa = 74, persen_miskin = 78, pengeluaran_per_kapita = 108,
+                  ipm = 66, tpt = 124, rata_lama_sekolah = 84)
+table_cell <- function(value, key) {
+  if (is.na(value)) return("-")
+  if (key %in% c("pengeluaran_per_kapita", "rata_lama_sekolah")) fmt_num(value, indicator(key)$decimals) else fmt_value(value, key)
+}
+
 province_table <- function(year, key) {
   rows <- table_rows(year, key)
-  cols <- lapply(setdiff(names(rows), c("Provinsi", "Pulau")), function(k) reactable::colDef(
-    name = indicator(k)$short, align = "right", minWidth = 130, style = list(whiteSpace = "nowrap"),
-    cell = function(value) fmt_value(value, k),
+  keys <- setdiff(names(rows), c("Provinsi", "Pulau"))
+  header <- function(label, full) function(value) tags$span(title = full, label)
+  national <- function(k) {
+    ref <- indonesia_value(k, year)
+    tags$span(title = if (ref$official) "Angka nasional BPS" else "Rata-rata 38 provinsi",
+              paste0(table_cell(ref$value, k), if (!ref$official) "*"))
+  }
+  cols <- lapply(keys, function(k) reactable::colDef(
+    footer = national(k),
+    header = header(TABLE_HEADERS[[k]], indicator(k)$full), align = "center", minWidth = TABLE_WIDTHS[[k]],
+    style = list(whiteSpace = "nowrap"),
+    cell = function(value) table_cell(value, k),
     headerClass = if (k == key) "is-key", class = if (k == key) "is-key"
   ))
-  names(cols) <- setdiff(names(rows), c("Provinsi", "Pulau"))
+  names(cols) <- keys
   reactable::reactable(
-    rows, columns = c(list(Provinsi = reactable::colDef(minWidth = 190, sticky = "left"), Pulau = reactable::colDef(minWidth = 150, style = list(whiteSpace = "nowrap"))), cols),
-    searchable = TRUE, pagination = FALSE, height = 470, highlight = TRUE, compact = TRUE,
+    rows,
+    columns = c(list(.selection = reactable::colDef(show = FALSE),
+                     Provinsi = reactable::colDef(minWidth = 150, sticky = "left", align = "center",
+                                                  footer = tags$div("Indonesia", tags$small(class = "foot-note", "* rata-rata provinsi")),
+                                                  cell = function(value) short_name(value), style = list(whiteSpace = "nowrap")),
+                     Pulau = reactable::colDef(minWidth = 140, align = "center", style = list(whiteSpace = "nowrap"))),
+                cols),
+    pagination = FALSE, height = 470, highlight = TRUE, compact = TRUE,
     selection = "single", onClick = "select", defaultSortOrder = "desc",
-    language = reactable::reactableLang(searchPlaceholder = "Cari provinsi", noData = "Tidak ada provinsi yang cocok"),
+    language = reactable::reactableLang(noData = "Tidak ada provinsi"),
     theme = reactable::reactableTheme(
       color = SG$ink, backgroundColor = SG$leaf, borderColor = SG$line, highlightColor = SG$ground,
-      rowSelectedStyle = list(backgroundColor = mix_hex(SG$verm, SG$leaf, 0.12)),
+      rowSelectedStyle = list(backgroundColor = mix_hex(SG$verm, SG$leaf, 0.12), boxShadow = paste("inset 3px 0 0", SG$verm)),
       headerStyle = list(fontWeight = 700, color = SG$ink2, borderBottom = paste("1.5px solid", SG$ink)),
-      searchInputStyle = list(border = paste("1px solid", SG$ink), borderRadius = "8px", backgroundColor = SG$ground,
-                              width = "100%", marginBottom = "8px")
+      footerStyle = list(fontWeight = 700, color = SG$ink, borderTop = paste("1.5px solid", SG$ink), backgroundColor = SG$leaf)
     )
   )
 }

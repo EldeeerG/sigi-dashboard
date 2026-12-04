@@ -16,3 +16,4 @@ Sumber: `../../14-rumusan-1.md`. Dimulai 4 Desember 2026. Target selesai Sabtu 5
 | T07-010 | [Tanpa label ujung di grafik posisi](T07-010-tanpa-label-ujung.md) | tidak ada | selesai |
 | T07-011 | [Tren digambar bertahap sampai tahun terpilih](T07-011-tren-bertahap.md) | tidak ada | selesai |
 | T07-012 | [Tombol sorot kelompok bisa dibatalkan](T07-012-sorot-kelompok.md) | tidak ada | selesai |
+| T07-013 | [Tabel Overview rapi](T07-013-tabel-rapi.md) | tidak ada | selesai |

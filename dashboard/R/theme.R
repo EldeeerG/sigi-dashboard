@@ -92,6 +92,7 @@ body { font-variant-numeric: tabular-nums; }
 .rail-stat span { font-size: 0.8125rem; color: var(--ink2); }
 .rail-stat small { font-size: 0.75rem; color: var(--muted); }
 .prov-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.foot-note { display: block; font-weight: 400; color: var(--ink2); }
 .span-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px; color: var(--ink2); }
 .btn-back { padding: 10px 16px; border: 1px solid var(--ink); border-radius: 8px; background: var(--ground);
   font-weight: 700; }

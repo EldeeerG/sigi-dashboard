@@ -10,3 +10,5 @@ dashboard/cache/
 .RData
 .Rproj.user/
 rsconnect/
+
+.impeccable/

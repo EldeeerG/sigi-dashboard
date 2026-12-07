@@ -93,6 +93,7 @@ pertama hanya tampak titik, dan sebelum Putar garis terpotong bila tahun terpili
 | T07-011 | Tren digambar bertahap sampai tahun terpilih | 3.5 | 45 menit |
 | T07-012 | Tombol sorot kelompok bisa dibatalkan | 3.4 | 15 menit |
 | T07-013 | Tabel Overview rapi | 3.4 | 45 menit |
+| T07-014 | Tren Gini Ratio per pulau | Log Revisi 7 Desember | 1 jam |
 
 Rincian di `tasks/tahap-7-rumusan-1/`. Target selesai Sabtu 5 Desember, sebelum dashboard dibekukan Minggu siang.
 
@@ -124,3 +125,5 @@ Terjawab 4 Desember 2026; jawaban di bawah tiap pertanyaan.
 - 4 Desember 2026: Tren mengikuti tahun (3.5, T07-011) ditambahkan atas pilihan user.
 - 4 Desember 2026: T07-012 (label "Hapus sorotan" pada tombol kelompok yang aktif) atas pertanyaan user.
 - 4 Desember 2026: T07-013 (tabel Overview: kolom terpotong, lingkaran pilih, kotak cari kedua, header tertutup scrollbar) atas laporan user.
+- 7 Desember 2026: T07-014 (tren Gini Ratio per pulau) atas tanggapan kelompok; dikerjakan setelah dashboard dibekukan atas
+  permintaan user.

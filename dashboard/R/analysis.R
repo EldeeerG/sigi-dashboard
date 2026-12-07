@@ -55,6 +55,11 @@ urban_rural_by_island <- function(data, year) {
   out[order(-out$selisih), ]
 }
 
+# Mean Gini Ratio of the provinces of each island in each year (T07-014). An average of provinces, not a BPS figure.
+gini_by_island <- function(data) {
+  aggregate(list(gini = data$gini_total), list(wilayah = data$wilayah, tahun = data$tahun), mean)
+}
+
 # Change per province from one year to another: poverty in percentage points and Gini Ratio (plan 14, 3.3).
 change_between <- function(data, from, to) {
   a <- year_data(data, from)

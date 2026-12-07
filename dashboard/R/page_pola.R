@@ -49,7 +49,10 @@ pola_ui <- function() {
                    echarts4rOutput("pl_urban", height = "400px")),
       tags$section(class = "leaf pl-bump",
                    tags$h2(class = "leaf-title", "Sepuluh provinsi paling timpang, 2024-2026"),
-                   echarts4rOutput("pl_bump", height = "420px"))
+                   echarts4rOutput("pl_bump", height = "420px")),
+      tags$section(class = "leaf pl-trend",
+                   tags$h2(class = "leaf-title", textOutput("pl_trend_title", inline = TRUE)),
+                   echarts4rOutput("pl_trend", height = "420px"))
     )
   )
 }
@@ -122,6 +125,14 @@ pola_server <- function(input, output, session, chosen) {
   output$pl_bump <- renderEcharts4r(bump_chart(chosen())) |> bindCache(chosen())
   observeEvent(input$pl_bump_clicked_serie, {
     toggle_province(chosen, input$pl_bump_clicked_serie)
+  })
+
+  # Mean Gini Ratio per island over the years (T07-014); a click on an island's line filters the scatter.
+  output$pl_trend_title <- renderText(island_trend_title())
+  output$pl_trend <- renderEcharts4r(island_trend_chart(island())) |> bindCache(island())
+  observeEvent(input$pl_trend_clicked_serie, {
+    w <- input$pl_trend_clicked_serie
+    if (w %in% REGIONS) island(if (identical(island(), w)) "" else w)
   })
 }
 
@@ -527,6 +538,54 @@ urban_chart <- function(year, island = "") {
       tooltip = list(trigger = "item"),
       legend = list(show = FALSE),
       series = island_series
+    )) |>
+    sg_chart()
+}
+
+island_trend_title <- function() {
+  g <- gini_by_island(DATA)
+  first <- g[g$tahun == min(YEARS), ]
+  last <- g[g$tahun == max(YEARS), ]
+  last <- last[match(first$wilayah, last$wilayah), ]
+  rose <- first$wilayah[last$gini >= first$gini]
+  span <- sprintf("%d ke %d", min(YEARS), max(YEARS))
+  if (length(rose) == 0) return(paste("Rata-rata Gini Ratio provinsi turun di keenam pulau,", span))
+  sprintf("Rata-rata Gini Ratio provinsi turun di %d pulau; %s tidak, %s", nrow(first) - length(rose),
+          paste(rose, collapse = " dan "), span)
+}
+
+# One line per island (mean of its provinces) in the island colours, and Indonesia (BPS) as the reference line. Redrawn
+# whole: it does not change with the year.
+island_trend_chart <- function(island = "") {
+  g <- gini_by_island(DATA)
+  colors <- island_colors()
+  years <- as.character(YEARS)
+  line <- function(name, values, color, faded = FALSE, ref = FALSE, note = "") list(
+    type = "line", name = name, symbolSize = 8, z = if (ref) 4 else 2,
+    lineStyle = if (ref) ref_line_style() else list(width = 3, color = color, opacity = if (faded) 0.25 else 1),
+    itemStyle = list(color = color, opacity = if (faded) 0.25 else 1),
+    emphasis = list(focus = "series"),
+    endLabel = list(show = TRUE, formatter = name, color = if (ref) SG$ink else SG$ink2, fontSize = 12,
+                    fontWeight = if (ref) 700 else 400),
+    labelLayout = list(moveOverlap = "shiftY"),
+    data = lapply(seq_along(YEARS), function(j) list(
+      value = values[j],
+      tooltip = list(formatter = sprintf("%s, %d: %s%s", name, YEARS[j], fmt_value(values[j], "gini_total"), note))))
+  )
+  series <- lapply(REGIONS, function(w) {
+    v <- g$gini[g$wilayah == w][match(YEARS, g$tahun[g$wilayah == w])]
+    line(w, v, colors[[w]], faded = nzchar(island) && island != w, note = " (rata-rata provinsi)")
+  })
+  nat <- vapply(YEARS, function(y) indonesia_value("gini_total", y)$value, 0)
+  series <- c(series, list(line("Indonesia", nat, SG$ink, ref = TRUE)))
+  e_charts(dispose = TRUE) |>
+    e_list(list(
+      grid = list(left = 8, right = 140, top = 16, bottom = 28, containLabel = TRUE),
+      xAxis = list(type = "category", data = years, boundaryGap = FALSE, axisLabel = list(fontSize = 13, color = SG$ink)),
+      yAxis = list(type = "value", scale = TRUE, axisLabel = list(formatter = AXIS_NUMBER, color = SG$muted)),
+      tooltip = list(trigger = "item"),
+      legend = list(show = FALSE),
+      series = series
     )) |>
     sg_chart()
 }

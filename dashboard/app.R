@@ -61,7 +61,7 @@ server <- function(input, output, session) {
   # so it never redrew (plan 14, T07-009).
   for (id in c("ik_prov", "bd_pos_title", "bd_pos", "bd_trend_title", "bd_trend", "bd_kd_title", "bd_kd", "pl_scatter", "pl_relation",
               "pl_pairs", "pl_anova", "pl_island", "pl_reg_text", "pl_reg", "pl_bump", "pl_change_title", "pl_change",
-              "pl_urban_title", "pl_urban", "kl_map")) {
+              "pl_urban_title", "pl_urban", "pl_trend_title", "pl_trend", "kl_map")) {
     outputOptions(output, id, suspendWhenHidden = FALSE)
   }
 }

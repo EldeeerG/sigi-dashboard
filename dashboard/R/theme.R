@@ -242,7 +242,7 @@ sg_page_css <- function() "
 .axis-ends { display: flex; justify-content: space-between; font: 700 0.6875rem/1.3 'JetBrains Mono', monospace;
   letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
 .pl-grid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 20px; align-items: stretch; }
-.pl-explore, .pl-bump { grid-column: 1 / -1; }
+.pl-explore { grid-column: 1 / -1; }
 .explore-controls { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 20px; margin-bottom: 16px; }
 .explore-controls .form-group, .explore-controls .shiny-input-container { margin: 0; width: auto; }
 .explore-controls .checkbox { margin: 0 0 8px; }

@@ -133,6 +133,15 @@ test_that("urban and rural Gini per island match the progress report (plan 14)",
   expect_equal(round(c(jw$kota, jw$desa), 3), c(0.382, 0.297))
 })
 
+test_that("mean Gini per island fell from 2024 to 2026 on all six islands, not every year (T07-014)", {
+  g <- gini_by_island(data)
+  expect_equal(nrow(g), 6 * 3)
+  at <- function(w, y) round(g$gini[g$wilayah == w & g$tahun == y], 3)
+  expect_equal(c(at("Jawa", 2024), at("Jawa", 2026)), c(0.395, 0.382))
+  expect_equal(c(at("Maluku-Papua", 2024), at("Maluku-Papua", 2025), at("Maluku-Papua", 2026)), c(0.352, 0.354, 0.342))
+  expect_true(all(vapply(REGIONS, function(w) at(w, 2026) < at(w, 2024), TRUE)))
+})
+
 test_that("six provinces saw poverty fall and Gini rise, March 2025 to March 2026 (plan 14)", {
   ch <- change_between(data, 2025, 2026)
   expect_equal(nrow(ch), 38)

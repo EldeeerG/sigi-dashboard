@@ -26,7 +26,7 @@ testServer(app, {
   ik <- c("ik_title", "ik_view_title", "ik_map", "ik_rank", "ik_trend", "ik_table", "ik_prov", "ik_figs")
   bd <- c("bd_pos_title", "bd_pos", "bd_trend_title", "bd_trend", "bd_kd_title", "bd_kd")
   pl <- c("pl_scatter", "pl_relation", "pl_pairs", "pl_anova", "pl_island", "pl_reg_text", "pl_reg", "pl_bump",
-          "pl_change_title", "pl_change_names", "pl_change", "pl_urban_title", "pl_urban")
+          "pl_change_title", "pl_change_names", "pl_change", "pl_urban_title", "pl_urban", "pl_trend_title", "pl_trend")
   all_outputs <- c(ik, bd, pl, "kl_map")
   last <- max(YEARS)
 
@@ -153,6 +153,11 @@ testServer(app, {
   for (w in REGIONS) {
     session$setInputs(pl_urban_clicked_data = list(name = w))
     check(c("pl_urban", "pl_scatter"), paste("urban", w))
+  }
+  # Island trend (T07-014): each island line filters the scatter, a second click clears it, Indonesia does nothing.
+  for (w in c(REGIONS, "Indonesia")) for (click in 1:2) {
+    session$setInputs(pl_trend_clicked_serie = w, pl_trend_clicked_data = list(click = click))
+    check(c("pl_trend", "pl_scatter", "pl_urban"), paste("trend", w, click))
   }
 
   # Kelompok: each group highlighted, then cleared by a second press.

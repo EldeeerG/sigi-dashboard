@@ -58,6 +58,13 @@ and provinces where poverty fell while inequality rose.
   provinces with both figures (DKI Jakarta has no rural area), so the two compare the same provinces.
 - Plan 14.
 
+**Gini Ratio trend per island** (T07-014), on Patterns beside the ten most unequal provinces.
+- Why: the progress report states that Gini Ratio fell in all six island groups; the site showed the trend only per
+  province.
+- Evidence: the mean of the provinces fell from 2024 to 2026 in every island, though not every year (Maluku-Papua 0,352,
+  0,354, 0,342); `test_analysis.R` checks it. The line is an average of provinces, so the tooltip says so; Indonesia is
+  the BPS figure.
+
 ## Labels and numbers
 
 **No month in titles; the footer names the months once.** "Gini Ratio 2026", footer "Gini Ratio dan kemiskinan per

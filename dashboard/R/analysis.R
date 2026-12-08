@@ -153,10 +153,15 @@ regression <- function(data, year, exclude = character()) {
   cooks <- cooks.distance(fit)
   limit <- 4 / nrow(d)
   influential <- data.frame(nama = d$nama[cooks > limit], cooks = cooks[cooks > limit])
+  # Studentized Breusch-Pagan test for constant error variance (Koenker's version, as lmtest::bptest):
+  # n times R-squared of the squared residuals regressed on the predictors (plan 15).
+  aux <- lm(residuals(fit)^2 ~ ., data = d[PREDICTORS])
+  bp <- nrow(d) * summary(aux)$r.squared
   list(
     coefs = coefs, r2 = s$r.squared, adj_r2 = s$adj.r.squared, n = nrow(d),
     f = unname(s$fstatistic["value"]), df1 = unname(s$fstatistic["numdf"]), df2 = unname(s$fstatistic["dendf"]),
     shapiro_p = shapiro.test(residuals(fit))$p.value,
+    bp = bp, bp_p = pchisq(bp, length(PREDICTORS), lower.tail = FALSE),
     influential = influential[order(-influential$cooks), ],
     fitted = fitted(fit), residuals = residuals(fit), nama = d$nama
   )

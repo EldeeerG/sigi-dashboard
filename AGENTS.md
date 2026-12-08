@@ -71,11 +71,10 @@ Each of these, with its reason and the evidence behind it (measurements, tests, 
 `docs/decisions.md`; the full discussion is in `plan/09-redesain-total.md` to `plan/14-rumusan-1.md`. Read
 `docs/decisions.md` before proposing to change a decision.
 
-## Status (4 December 2026)
+## Status (8 December 2026)
 
-- Stages 1 to 7 done; stage 7 (plan 14) completed research question 1. `plan/tasks/tahap-7-rumusan-1/_index.md` lists
-  the latest tasks.
-- Planned next: hover labels on the Overview trend view (T06-010), a backup demo recording, a test on the demo laptop.
+- Stages 1 to 8 done. Stage 8 (plan 15) wrote the report in `laporan/` (chapters as Markdown, built to Word and PDF
+  by `tools/build_report.py` and `tools/export_pdf.ps1`); `plan/tasks/tahap-8-laporan/_index.md` lists the tasks.
 - Deployed to https://sigi-id.shinyapps.io/indonesia (T04-009); the account name `sigi` was taken.
 - Timeline: freeze 6 December, upload 9 December, demo 10 December.
 

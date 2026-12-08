@@ -73,6 +73,8 @@ test_that("regression matches the progress report and plan 05", {
   expect_gt(p[["tpt"]], 0.05)
   expect_gt(p[["rata_lama_sekolah"]], 0.05)
   expect_true(all(r$coefs$vif < 3))
+  # Breusch-Pagan, as lmtest::bptest on the same model on 8 December: BP = 2,49; df = 4; p = 0,65 (plan 15).
+  expect_equal(round(c(r$bp, r$bp_p), 2), c(2.49, 0.65))
   e <- regression_effects(r)
   expect_equal(round(e$per_poverty_point, 3), 0.006)
   expect_equal(round(e$per_million, 3), 0.015)

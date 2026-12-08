@@ -82,9 +82,8 @@ any deviation.
 
 ## Status
 
-4 December 2026: stages 1 to 7 done and deployed to https://sigi-id.shinyapps.io/indonesia/. Stage 7 (plan 14)
-completed research question 1: the gap between provinces, urban against rural inequality by island, and provinces where
-poverty fell while inequality rose. Tests pass (`test_server.R` 2690 outputs, 0 failures; browser checks 14 of 14 at
-1366 x 700 and 375 x 812; no overflow at 1366, 1024 and 375 px). Next: hover labels on the Overview trend (T06-010), a
-backup screen recording of the demo, and a test on the demo laptop. Freeze 6 December, upload 9 December, demo
-10 December.
+8 December 2026: stages 1 to 8 done. The dashboard is deployed at https://sigi-id.shinyapps.io/indonesia/ (stage 7
+added the island trend on Patterns, T07-014). Stage 8 (plan 15) wrote the report: Markdown chapters in `laporan/`,
+numbers from `tools/report_numbers.R`, diagrams from `tools/report_diagrams.R`, Word from `tools/build_report.py`
+and PDF from `tools/export_pdf.ps1`. Tests pass (`test_server.R` 2798 outputs, 0 failures; browser checks 14 of 14; no
+overflow at 1366, 1024 and 375 px). Upload 9 December, demo 10 December.

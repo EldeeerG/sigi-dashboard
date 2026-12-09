@@ -12,3 +12,8 @@ dashboard/cache/
 rsconnect/
 
 .impeccable/
+
+# Report pages with names and student numbers stay off GitHub (public repository)
+laporan/judul.md
+laporan/lampiran.md
+laporan/*.pdf

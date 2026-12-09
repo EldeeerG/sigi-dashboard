@@ -69,8 +69,8 @@ and the dashboard offers the same file for download.
 
 ## Methods and report
 
-The full report (in Indonesian) explains the data cleaning, the tests and their assumptions, and discusses the results
-against earlier studies: [`laporan/Laporan-UAS-EVD-SIGI.pdf`](laporan/Laporan-UAS-EVD-SIGI.pdf).
+The report (in Indonesian, chapters in [`laporan/`](laporan/)) explains the data cleaning, the tests and their
+assumptions, and discusses the results against earlier studies.
 
 In short: descriptive statistics for the overall picture, one-way ANOVA with Tukey's test for the island differences,
 multiple linear regression (checked for multicollinearity, normality, constant variance with Breusch-Pagan, and
@@ -116,7 +116,7 @@ dashboard/            the app
   R/                  one file per page, plus analysis, map, theme and shared code
   data/               the cleaned data, national figures, and precomputed results (olahan/)
   tests/              analysis and server tests, and screenshots of each stage (bukti/)
-laporan/              the report: chapters as Markdown, the built PDF, screenshots
+laporan/              the report chapters as Markdown, references, numbers and screenshots
 figures/              figures for the report and the poster
 tools/                data preparation, report numbers and figures, Word and PDF build, browser checks
 docs/decisions.md     every design and technical choice, with the reason and the evidence for it
@@ -126,12 +126,5 @@ plan/                 plans and task notes, in Indonesian
 ## Who made it
 
 Kelompok 1, Eksplorasi dan Visualisasi Data, Program Studi Teknologi Sains Data, Fakultas Teknologi Maju dan
-Multidisiplin, Universitas Airlangga, December 2026.
-
-| Member | Main part |
-|---|---|
-| Anggota A | Dashboard, data, methodology |
-| Anggota B | Report |
-| Anggota C | Poster, literature, appendix |
-
-The work is tied to Sustainable Development Goal 10, Reduced Inequalities.
+Multidisiplin, Universitas Airlangga, December 2026. The work is tied to Sustainable Development Goal 10, Reduced
+Inequalities.

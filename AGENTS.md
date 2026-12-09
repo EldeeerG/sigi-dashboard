@@ -11,11 +11,11 @@ topic is SDG 10. The dashboard is one of three deliverables; the written report 
 
 The four research questions and the method behind each (`PRODUCT.md`, `plan/01-dashboard.md`):
 
-1. Where is inequality high, and how did it change over 2024 to 2026? Descriptive statistics (Overview, Compare).
-2. Do islands differ? One-way ANOVA by island (Patterns).
+1. Where is inequality high, and how did it change over 2024 to 2026? Descriptive statistics (Ringkasan, Bandingkan).
+2. Do islands differ? One-way ANOVA by island (Pola).
 3. Which indicators (poverty, spending per capita, unemployment, schooling, HDI) move with inequality? Correlation and
-   multiple linear regression (Patterns).
-4. Which provinces form groups? k-means with k = 3 (Clusters).
+   multiple linear regression (Pola).
+4. Which provinces form groups? k-means with k = 3 (Tipe Provinsi).
 
 Figures that must match the report and poster: national Gini Ratio 2026 is 0,368; ANOVA F = 4,79 (p = 0,002);
 regression R² = 0,39; the three clusters hold 6, 8 and 24 provinces; poverty in the highest province is 8,8 times the
@@ -26,7 +26,7 @@ lowest.
 | Path | What it holds |
 |---|---|
 | `dashboard/app.R` | Page frame, server wiring, disk cache |
-| `dashboard/R/` | One file per page (`page_ikhtisar.R` Overview, `page_bandingkan.R` Compare, `page_pola.R` Patterns, `page_kelompok.R` Clusters), plus `shell.R` (rail, footer, controls), `theme.R` (palette, CSS, chart theme), `map.R`, `reference.R`, `analysis.R`, `format.R`, `data.R`, `zz_globals.R` |
+| `dashboard/R/` | One file per page (`page_ikhtisar.R` Ringkasan, `page_bandingkan.R` Bandingkan, `page_pola.R` Pola, `page_kelompok.R` Tipe Provinsi), plus `shell.R` (rail, footer, controls), `theme.R` (palette, CSS, chart theme), `map.R`, `reference.R`, `analysis.R`, `format.R`, `data.R`, `zz_globals.R` |
 | `dashboard/data/` | `data_bersih.csv` (38 provinces x 3 years), `nasional.csv` (official national figures), `olahan/` (analysis results written by `tools/precompute.R`) |
 | `dashboard/tests/` | `test_analysis.R`, `test_server.R`, screenshot evidence per stage in `bukti/` |
 | `tools/` | Data preparation, precompute, report figures, and browser checks (`series_check.R`, `overflow_check.R`, `shot.R`) |
@@ -62,7 +62,7 @@ After changing analysis code, rerun `tools/precompute.R`; after changing figure 
   average and say so.
 - Numbers are formatted in R with a decimal comma. Titles carry no month; the footer names the months once (Gini and
   poverty from March, unemployment from February, the rest annual).
-- Menu names are English (Overview, Compare, Patterns, Clusters); everything else is Indonesian.
+- Menu names are Indonesian and match the page titles (Ringkasan, Bandingkan, Pola, Tipe Provinsi; T07-015).
 - Vermilion marks the province the visitor chose and nothing else.
 - Charts redrawn without disposing must always send the same number of series (`pad_series()` in `map.R`); single
   values sent to echarts must be lists (`as.list()`), and model coefficients unnamed (`unname()`).
@@ -83,3 +83,5 @@ Each of these, with its reason and the evidence behind it (measurements, tests, 
 - Code, comments and docs in English; plans and task files in Indonesian.
 - No code change without a task file under `plan/tasks/`; a task records what was done and any deviation under Hasil.
 - Prove changes in the running app (tests, browser checks, screenshots), not by reading code alone.
+- `README.md` is for people visiting the repository (classmates, lecturers, the public): lead with what the dashboard
+  shows and how to open it, keep the findings and figures current, and leave agent and process detail to this file.

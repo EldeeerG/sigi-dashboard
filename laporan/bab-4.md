@@ -174,14 +174,14 @@ Tabel 4.8 Halaman dashboard SIGI
 
 | Halaman | Rumusan | Isi utama |
 |---|---|---|
-| Overview | 1 | Peta, urutan, tren 38 provinsi, dan tabel indikator, dengan pilihan indikator dan tahun serta animasi antartahun |
-| Compare | 1 | Posisi sampai tiga provinsi di antara 38 provinsi untuk setiap indikator, rasio tertinggi terhadap terendah, tren, dan Gini kota-desa |
-| Patterns | 2, 3 | Scatter dua indikator pilihan, sebaran per pulau dengan hasil ANOVA, koefisien regresi, kemiskinan turun dan Gini naik, kota-desa dan tren per pulau |
-| Clusters | 4 | Peta tiga klaster, profil, anggota, dan arah kebijakan setiap klaster |
+| Ringkasan | 1 | Peta, urutan, tren 38 provinsi, dan tabel indikator dengan tombol unduh data, dengan pilihan indikator dan tahun serta animasi antartahun |
+| Bandingkan | 1 | Posisi sampai tiga provinsi di antara 38 provinsi untuk setiap indikator, rasio tertinggi terhadap terendah, tren, dan Gini kota-desa |
+| Pola | 2, 3 | Scatter dua indikator pilihan, sebaran per pulau dengan hasil ANOVA dan selang kepercayaan, koefisien regresi, kemiskinan turun dan Gini naik, kota-desa dan tren per pulau |
+| Tipe Provinsi | 4 | Peta tiga klaster, profil, anggota, dan arah kebijakan setiap klaster |
 
-![Gambar 4.12 Halaman Overview](img/overview.png) ![Gambar 4.13 Halaman Compare](img/compare.png)
+![Gambar 4.12 Halaman Ringkasan](img/overview.png) ![Gambar 4.13 Halaman Bandingkan](img/compare.png)
 
-![Gambar 4.14 Halaman Patterns](img/patterns.png) ![Gambar 4.15 Halaman Clusters](img/clusters.png)
+![Gambar 4.14 Halaman Pola](img/patterns.png) ![Gambar 4.15 Halaman Tipe Provinsi](img/clusters.png)
 
 Beberapa keputusan rancangan memengaruhi cara pembaca menafsirkan hasil. Dashboard dibuka pada angka Indonesia: Gini ratio dan penduduk miskin memakai angka nasional BPS, sedangkan indikator lain memakai rata-rata 38 provinsi yang diberi label "rata-rata provinsi". Judul grafik tidak menyebut bulan; bulan pengukuran disebut sekali di kaki halaman. Provinsi yang dipilih pada satu grafik tersorot di semua halaman, dan klik kedua membatalkan pilihan. Peta mempertahankan bentuk asli Indonesia dengan batas 38 provinsi dari Badan Informasi Geospasial.
 

@@ -18,3 +18,4 @@ Sumber: `../../14-rumusan-1.md`. Dimulai 4 Desember 2026. Target selesai Sabtu 5
 | T07-012 | [Tombol sorot kelompok bisa dibatalkan](T07-012-sorot-kelompok.md) | tidak ada | selesai |
 | T07-013 | [Tabel Overview rapi](T07-013-tabel-rapi.md) | tidak ada | selesai |
 | T07-014 | [Tren Gini Ratio per pulau](T07-014-tren-pulau.md) | tidak ada | selesai |
+| T07-015 | [Revisi untuk pembaca awam](T07-015-revisi-awam.md) | tidak ada | selesai |

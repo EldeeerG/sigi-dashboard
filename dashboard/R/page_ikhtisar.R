@@ -18,10 +18,12 @@ ikhtisar_ui <- function() {
                           actionButton("ik_zoom_out", "−", `aria-label` = "Perkecil peta"))),
         navset_hidden(
           id = "ik_views",
-          nav_panel_hidden("peta", echarts4rOutput("ik_map", height = "420px")),
+          nav_panel_hidden("peta", echarts4rOutput("ik_map", height = "420px"), uiOutput("ik_map_note")),
           nav_panel_hidden("urutan", echarts4rOutput("ik_rank", height = "760px")),
-          nav_panel_hidden("tren", echarts4rOutput("ik_trend", height = "470px")),
-          nav_panel_hidden("tabel", reactable::reactableOutput("ik_table"))
+          nav_panel_hidden("tren", echarts4rOutput("ik_trend", height = "470px"),
+                           tags$p(class = "prov-hint", "Klik garis untuk melihat satu provinsi; arahkan kursor untuk melihat namanya.")),
+          nav_panel_hidden("tabel", reactable::reactableOutput("ik_table"),
+                           tags$div(class = "ik-download", downloadButton("ik_download", "Unduh data (CSV)")))
         )
       ),
       tags$section(class = "leaf ik-prov",
@@ -74,6 +76,14 @@ ikhtisar_server <- function(input, output, session, chosen) {
   output$ik_trend <- renderEcharts4r(trend_all_chart(key(), chosen(), trend_narrow(), year())) |>
     bindCache(key(), chosen(), trend_narrow(), year())
   output$ik_table <- reactable::renderReactable(province_table(year(), key()))
+  # The cleaned data behind every chart, 38 provinces by 3 years (T07-015).
+  output$ik_download <- downloadHandler(filename = "sigi-data-2024-2026.csv",
+                                        content = function(file) file.copy("data/data_bersih.csv", file))
+  # The button sits in the Tabel view, hidden at first; without this its link is never set and it serves the page.
+  outputOptions(output, "ik_download", suspendWhenHidden = FALSE)
+  # What the colours mean, under the map: darker is higher, one scale for all years, and for the Gini Ratio what 0
+  # and 1 stand for (T07-015).
+  output$ik_map_note <- renderUI(tags$p(class = "prov-hint", map_note(key())))
 
   observeEvent(input$ik_map_clicked_data, toggle_province(chosen, input$ik_map_clicked_data$name))
   observeEvent(input$ik_rank_clicked_data, toggle_province(chosen, input$ik_rank_clicked_data$value[[2]]))
@@ -152,14 +162,19 @@ trend_all_chart <- function(key, chosen, narrow = FALSE, upto = max(YEARS)) {
     data = lapply(shown, function(j) list(
       value = values[j], tooltip = list(formatter = sprintf("%s, %d: %s", name, YEARS[j], fmt_value(values[j], key)))))
   )
-  # One soft colour per province, handed out in the order of the last year's value so lines that end next to each other
-  # differ most; Indonesia and the chosen province stay the strong lines.
+  # Thirty-eight colours cannot be told apart, so every province is a thin grey line that shows the overall direction,
+  # takes its own colour while hovered, and Indonesia and the chosen province stay the strong lines (T07-015, which
+  # replaces the one-colour-per-line rule of T07-008 for this chart).
   last <- year_data(DATA, max(YEARS))
   order_now <- last$nama[order(last[[key]])]
-  colors <- setNames(line_colors(length(order_now), soft = 0.6), order_now)
+  colors <- setNames(line_colors(length(order_now)), order_now)
+  grey <- mix_hex(SG$ink2, SG$leaf, 0.3)
   rows <- lapply(PROVINCES, function(p) {
     v <- vapply(YEARS, function(y) DATA[[key]][DATA$nama == p & DATA$tahun == y], 0)
-    if (p == chosen) line(p, v, SG$verm, 4, label = TRUE, z = 4) else line(p, v, colors[[p]], 1.2)
+    if (p == chosen) return(line(p, v, SG$verm, 4, label = TRUE, z = 4))
+    s <- line(p, v, grey, 1.2)
+    s$emphasis <- list(focus = "series", lineStyle = list(width = 3, color = colors[[p]]), itemStyle = list(color = colors[[p]]))
+    s
   })
   nat <- vapply(YEARS, function(y) indonesia_value(key, y)$value, 0)
   series <- c(rows, list(line(indonesia_value(key, max(YEARS))$label, nat, SG$ink, 3, dashed = TRUE, label = TRUE, z = 3)))
@@ -255,7 +270,7 @@ province_panel <- function(name, key, year, values) {
     tags$dl(class = "prov-kv",
             unlist(lapply(others, function(k) list(tags$dt(indicator(k)$short), tags$dd(fmt_value(row[[k]], k)))),
                    recursive = FALSE)),
-    tags$p(class = "prov-group", tags$span("Kelompok"), group),
+    tags$p(class = "prov-group", tags$span("Tipe"), group),
     # The way back to Indonesia sits with the province it leaves (plan 14, 3.4); the rail no longer repeats the panel.
     tags$div(class = "prov-actions", actionButton("ik_compare", "Bandingkan", class = "btn-hue"),
              actionButton("back_id", "Kembali ke Indonesia", class = "btn-back"))
@@ -308,4 +323,14 @@ value_figure <- function(x, key) {
   unit <- trimws(paste(i$thousands, if (i$suffix != "%") i$suffix))
   tags$div(class = paste("prov-value", if (nchar(big) > 5) "is-long"), big,
            if (nzchar(unit)) tags$span(class = "prov-unit", unit))
+}
+
+# The sentence under the map (T07-015).
+map_note <- function(key) {
+  i <- indicator(key)
+  if (key != "gini_total") {
+    return(sprintf("%s: makin gelap makin tinggi. Skala warna sama untuk %d sampai %d.", i$short, min(YEARS), max(YEARS)))
+  }
+  sprintf("Gini Ratio bernilai 0 (merata) sampai 1 (timpang): makin gelap makin timpang. Skala warna sama untuk %d sampai %d.",
+          min(YEARS), max(YEARS))
 }

@@ -29,8 +29,8 @@ COMPARE_COLORS <- c(SG$ink, SG$teal, SG$sienna)
 # 3.2:1), a pale tint of it for unselected tabs and chips, and a darkened hue for text on that tint (4.5:1 or more).
 PAGES <- data.frame(
   id = c("ikhtisar", "bandingkan", "pola", "kelompok"),
-  # Menu names in English (user, 4 December 2026); page titles and content stay Indonesian.
-  label = c("Overview", "Compare", "Patterns", "Clusters"),
+  # Menu names in Indonesian, matching the page titles (T07-015; replaces the English names of plan 12, 3.5).
+  label = c("Ringkasan", "Bandingkan", "Pola", "Tipe Provinsi"),
   hue = c(SG$ultra, SG$orange, SG$grass, SG$violet),
   on_hue = c(SG$leaf, SG$ink, SG$ink, SG$leaf),
   stringsAsFactors = FALSE
@@ -273,6 +273,8 @@ sg_page_css <- function() "
 .kl-trait-track { position: relative; height: 10px; border-radius: 2px; background: var(--ground); }
 .kl-trait-track::after { content: ''; position: absolute; left: 50%; top: -3px; bottom: -3px; width: 1px; background: var(--ink); }
 .kl-trait-bar { position: absolute; top: 0; bottom: 0; background: var(--group); border-radius: 2px; }
+.kl-trait-near { position: absolute; left: calc(50%% + 6px); top: -3px; font-size: 0.6875rem; line-height: 16px; color: var(--muted); }
+.ik-download { margin-top: 12px; }
 .kl-trait-ends { display: grid; grid-template-columns: 8.5rem 1fr 1fr 1fr; width: 100%; font-size: 0.6875rem; color: var(--muted); }
 .kl-trait-ends span:first-child { grid-column: 2; }
 .kl-trait-ends span:nth-child(2) { text-align: center; }

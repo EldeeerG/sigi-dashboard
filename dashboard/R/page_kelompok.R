@@ -4,7 +4,7 @@
 # One sentence per group, shortened from the policy lines agreed for the report (plan 03 section 5.2).
 GROUP_POLICY <- c(
   "Banyak warga miskin" = "Utamakan pengentasan kemiskinan dan akses sekolah dasar sampai menengah.",
-  "Makmur tapi timpang" = "Utamakan pemerataan pendapatan dan lapangan kerja.",
+  "Makmur tapi timpang" = "Utamakan pemerataan pengeluaran dan lapangan kerja.",
   "Lebih merata" = "Jaga capaian dan pantau anggota yang Gini Ratio-nya di atas angka nasional."
 )
 
@@ -13,10 +13,10 @@ group_colors <- function() setNames(c(SG$teal, SG$violet, SG$yellow), names(GROU
 
 kelompok_ui <- function() {
   page_frame(
-    "kelompok", "Tiga kelompok provinsi",
+    "kelompok", "Tiga tipe provinsi",
     tags$div(
       class = "kl-grid",
-      tags$section(class = "leaf kl-map", tags$h2(class = "leaf-title", "Peta tiga kelompok provinsi"),
+      tags$section(class = "leaf kl-map", tags$h2(class = "leaf-title", "Peta tiga tipe provinsi"),
                    echarts4rOutput("kl_map", height = "400px")),
       tags$div(class = "kl-groups", group_leaves())
     )
@@ -115,7 +115,9 @@ group_traits <- function(g) {
       tags$span(class = "kl-trait-name", indicator(p$key[r])$short),
       tags$span(class = "kl-trait-track",
                 tags$span(class = "kl-trait-bar",
-                          style = sprintf("left: %.1f%%; width: %.1f%%;", if (z < 0) 50 - width else 50, width)))
+                          style = sprintf("left: %.1f%%; width: %.1f%%;", if (z < 0) 50 - width else 50, width)),
+                # A bar too short to see reads as missing data, so it says what it means (T07-015).
+                if (abs(z) < 0.15) tags$span(class = "kl-trait-near", "\u2248 rata-rata"))
     )
   })
   tags$span(class = "kl-traits", rows,

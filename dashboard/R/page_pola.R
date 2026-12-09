@@ -19,7 +19,7 @@ pola_ui <- function() {
         tags$div(class = "explore-controls",
                  tags$div(class = "pick-small", selectInput("pl_x", "Sumbu mendatar", AXIS_CHOICES, "persen_miskin", selectize = FALSE)),
                  tags$div(class = "pick-small", selectInput("pl_y", "Sumbu tegak", AXIS_CHOICES, "gini_total", selectize = FALSE)),
-                 tags$div(class = "pick-small", tags$label("Warna titik"), chip_input("pl_color", c("Pulau" = "pulau", "Kelompok" = "kelompok"))),
+                 tags$div(class = "pick-small", tags$label("Warna titik"), chip_input("pl_color", c("Pulau" = "pulau", "Tipe provinsi" = "kelompok"))),
                  checkboxInput("pl_fit", "Garis tren", TRUE)),
         tags$div(class = "explore-body",
                  echarts4rOutput("pl_scatter", height = "460px"),
@@ -33,7 +33,7 @@ pola_ui <- function() {
                    uiOutput("pl_anova"),
                    echarts4rOutput("pl_island", height = "380px")),
       tags$section(class = "leaf pl-reg",
-                   tags$h2(class = "leaf-title", "Bila faktor lain sama"),
+                   tags$h2(class = "leaf-title", "Faktor yang berkaitan dengan ketimpangan"),
                    uiOutput("pl_reg_text"),
                    echarts4rOutput("pl_reg", height = "240px")),
       tags$section(class = "leaf pl-change",
@@ -230,8 +230,17 @@ island_chart <- function(year, chosen, island, narrow = FALSE) {
   })
   means <- lapply(REGIONS, function(w) {
     m <- a$mean[a$wilayah == w]
-    list(name = w, value = list(w, m), tooltip = list(formatter = sprintf("Rata-rata %s: %s", w, fmt_value(m, "gini_total"))))
+    r <- a[a$wilayah == w, ]
+    list(name = w, value = list(w, m), tooltip = list(formatter = sprintf("Rata-rata %s: %s (selang kepercayaan 95%%: %s sampai %s)",
+                                                                          w, fmt_value(m, "gini_total"), fmt_value(r$lower, "gini_total"),
+                                                                          fmt_value(r$upper, "gini_total"))))
   })
+  # The 95% confidence interval of each island mean as a vertical line through its bar, as in the report (T07-015);
+  # "-" breaks the line between islands.
+  ci <- unlist(lapply(REGIONS, function(w) {
+    r <- a[a$wilayah == w, ]
+    list(list(w, r$lower), list(w, r$upper), "-")
+  }), recursive = FALSE)
   e_charts(dispose = FALSE) |>
     e_list(list(
       grid = list(left = if (narrow) 30 else 8, right = 8, top = 12, bottom = 8, containLabel = TRUE),
@@ -244,7 +253,9 @@ island_chart <- function(year, chosen, island, narrow = FALSE) {
         list(type = "scatter", name = "Provinsi", data = dots,
              markLine = reference_line("yAxis", nat, paste("Indonesia", fmt_value(nat, "gini_total")), "insideStartTop")),
         list(type = "scatter", name = "Rata-rata", data = means, symbol = "rect", symbolSize = c(46, 4), z = 3,
-             itemStyle = list(color = SG$ink), cursor = "pointer")
+             itemStyle = list(color = SG$ink), cursor = "pointer"),
+        list(type = "line", name = "Selang 95%", data = ci, symbol = "none", silent = TRUE, z = 2,
+             lineStyle = list(color = SG$ink, width = 2), tooltip = list(show = FALSE))
       )
     )) |>
     sg_chart()
@@ -330,10 +341,17 @@ regression_text <- function(year) {
     tags$p(class = "finding", sprintf("Empat faktor ini bersama-sama menjelaskan %s%% perbedaan Gini Ratio antarprovinsi.",
                                       fmt_num(100 * r$r2[1], 0))),
     tags$ul(class = "reg-lines", lapply(seq_along(lines), function(i) {
-      tags$li(class = if (r$p[i] >= 0.05) "is-faint", title = sprintf("koefisien %s; %s", fmt_signed(r$estimate[i], 4), fmt_p(r$p[i])),
+      tags$li(class = if (r$p[i] >= 0.05) "is-faint", title = sprintf("koefisien %s; %s", coef_text(r$key[i], r$estimate[i]), fmt_p(r$p[i])),
               lines[i])
     }))
   )
+}
+
+# A coefficient per step a reader can picture (Rp1 juta of spending, 1 point of poverty): per thousand rupiah the
+# spending coefficient printed as +0,0000 and read as zero (T07-015).
+coef_text <- function(key, estimate) {
+  s <- indicator_step(key)
+  sprintf("%s per %s", fmt_signed(estimate * s$size, 3), s$label)
 }
 
 # Standardised effects, faded where the effect is not significant, so the sentences have a picture of their size.
@@ -347,7 +365,7 @@ regression_chart <- function(year) {
          itemStyle = list(color = mix_hex(if (r$beta[i] > 0) SG$grass else SG$sienna, SG$leaf, if (sig) 1 else 0.3)),
          label = list(show = TRUE, position = if (r$beta[i] > 0) "right" else "left", color = SG$ink2,
                       formatter = if (!sig) "tidak nyata" else if (r$beta[i] > 0) "naik" else "turun"),
-         tooltip = list(formatter = sprintf("%s: koefisien %s, %s", labels[[i]], fmt_signed(r$estimate[i], 4), fmt_p(r$p[i]))))
+         tooltip = list(formatter = sprintf("%s: koefisien %s, %s", labels[[i]], coef_text(r$key[i], r$estimate[i]), fmt_p(r$p[i]))))
   })
   lim <- max(abs(c(OLAHAN$regresi$beta_low, OLAHAN$regresi$beta_high)))
   e_charts(dispose = FALSE) |>

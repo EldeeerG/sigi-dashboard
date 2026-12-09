@@ -148,9 +148,10 @@ time; both axes stay fixed so the lines grow instead of the chart rescaling (pla
 
 ## Layout and controls
 
-**Menu names in English, everything else Indonesian** (Overview, Compare, Patterns, Clusters).
-- Why: the user found Indonesian menu words odd for a dashboard; content stays Indonesian for an Indonesian audience.
-- Plan 12 (3.5).
+**Menu names in Indonesian, matching the page titles** (Ringkasan, Bandingkan, Pola, Tipe Provinsi).
+- Why: the English menu (plan 12, 3.5) opened pages titled in Indonesian ("Compare" opened "Bandingkan Provinsi"), which
+  the group read as two languages for one thing; the audience reads Indonesian.
+- T07-015, 9 December 2026.
 
 **The year is a typed box with stacked triangles and a Putar button**, not a list of every year. The change scatter
 uses two such boxes ("dari", "ke") instead of a list of year pairs.
@@ -165,10 +166,12 @@ uses two such boxes ("dari", "ke") instead of a list of year pairs.
 - Plans 11 (3.2), 13 (3.9, 3.10).
 
 **Colour has jobs**: one hue per page, vermilion only for the chosen province, group colours (teal, violet, yellow) not
-reused for islands. Charts with one line per province (the Overview trend, 38 lines; the ten most unequal, 10 lines)
-give every line its own colour from `line_colors()`: hues spread evenly outside vermilion's red-orange band, handed out
-so neighbouring lines differ most, softened on the 38-line chart so Indonesia and the chosen province stay strongest.
-- Why: colour that means two things on one chart misleads.
+reused for islands. The ten most unequal provinces (10 lines, each named at its end) give every line its own colour from
+`line_colors()`. The Overview trend (38 lines) draws every province as a thin grey line that takes its own colour while
+hovered, with Indonesia and the chosen province as the strong lines.
+- Why: colour that means two things on one chart misleads, and 38 colours cannot be told apart, so they added noise
+  without telling a reader which line was which (T07-015, replacing the one-colour-per-line rule of T07-008 for that
+  chart).
 - Evidence: island and group colourings shared teal and violet until stage 5.
 - `DESIGN.md`, plan 12 (3.6).
 

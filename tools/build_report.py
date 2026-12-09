@@ -213,7 +213,9 @@ def image(doc, specs):
         par = doc.add_paragraph()
         fmt(par, WD_ALIGN_PARAGRAPH.CENTER, 1.0, Cm(0), before=6, keep=True)
         par.add_run().add_picture(str(full), width=picture_width(full, width, Cm(12)))
-        caption(doc, text, "Gambar")
+        # An image without a title (the logo on the title page) gets no caption and stays out of the figures list.
+        if text:
+            caption(doc, text, "Gambar")
         return
     t = doc.add_table(rows=1, cols=len(specs))
     t.alignment = WD_TABLE_ALIGNMENT.CENTER
